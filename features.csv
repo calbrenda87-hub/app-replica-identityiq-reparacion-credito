@@ -1,0 +1,18 @@
+feature,area,priority,original,clone,notes
+Anotar errores por buró,errores,must,yes,yes,a mano
+Crear carta de disputa para cada buró,cartas,must,yes,yes,en CreditBuilderIQ; texto propio
+Corregir e imprimir la carta,cartas,must,yes,yes,
+Seguir el estado de cada disputa,seguimiento,must,yes,yes,
+Fecha límite de 30 o 45 días,seguimiento,must,no,yes,según CFPB; no visto en páginas públicas
+Guardar en la computadora con copia de respaldo,datos,must,no,yes,
+Varias personas de la familia,datos,must,no,yes,pedido por la usuaria
+Cancelar servicios: carta y registro de pruebas,cancelar,must,no,yes,queja 2 de feedback.md
+Lista de pruebas para adjuntar,cartas,should,no,yes,según FTC
+Carta a la empresa que reportó el error,cartas,should,no,no,según FTC; no visto en páginas públicas
+Anotar puntajes a mano y ver gráfica,puntaje,could,yes,no,
+Leer el informe en PDF,errores,could,no,no,
+Informes y puntajes automáticos,informes,could,yes,skip,requiere contrato con los burós
+Alertas de los burós,alertas,could,yes,skip,requiere contrato con los burós
+Búsqueda en la dark web,alertas,could,yes,skip,requiere bases de datos de pago
+Seguro de robo de identidad,seguro,could,yes,skip,requiere una aseguradora
+Reportar renta y servicios,crédito,could,yes,skip,requiere acuerdo con los burós

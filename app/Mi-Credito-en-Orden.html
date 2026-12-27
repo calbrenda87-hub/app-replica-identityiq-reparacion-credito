@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Mi Crédito en Orden</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23184d3b'/%3E%3Cpath d='M8 10h9M8 16h6M8 22h5' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M17 20l3.500 3.500L26 14' stroke='%23f2b84b' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#eef2ee; --surface:#ffffff; --border:#cfd9d1; --border-input:#73857a;
+  --text:#1a2a23; --text-muted:#4d5f55; --accent:#184d3b; --on-accent:#ffffff;
+  --danger:#a3271f; --danger-bg:#fbe9e6; --success:#1c6334; --success-bg:#e2f2e5;
+  --warning:#7a4b00; --warning-bg:#fcefd2; --info-bg:#e3ebe6; --focus:#b06a00;
+  --r-sm:6px; --r-md:10px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3{line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:28px;font-weight:700}
+h2{font-size:20px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+p{margin:0;max-width:66ch}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header.top{background:var(--accent);color:var(--on-accent)}
+.bar{max-width:920px;margin:0 auto;padding:var(--s3) var(--s4);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:19px;color:inherit;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:var(--s1)}
+nav a{color:inherit;text-decoration:none;padding:var(--s2) var(--s3);border-radius:var(--r-sm);min-height:44px;display:flex;align-items:center}
+nav a:hover{text-decoration:underline}
+nav a[aria-current]{background:var(--surface);color:var(--accent);font-weight:700}
+header.top :focus-visible{outline-color:#ffffff}
+main{max-width:920px;margin:0 auto;padding:var(--s5) var(--s4) var(--s7);display:grid;gap:var(--s5)}
+main:focus{outline:none}
+.quien{max-width:920px;margin:0 auto;padding:var(--s4) var(--s4) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.quien select{width:auto;max-width:100%;font-weight:600}
+.stack{display:grid;gap:var(--s3)}
+.head{display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:space-between;align-items:center}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s5);display:grid;gap:var(--s4);min-width:0}
+.muted{color:var(--text-muted)}
+.small{font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.btn{font:inherit;font-weight:600;min-height:44px;padding:var(--s2) var(--s4);border-radius:var(--r-sm);border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{filter:brightness(1.18)}
+.btn.sec{background:var(--surface);color:var(--accent)}
+.btn.sec:hover{background:var(--info-bg);filter:none}
+.btn.del{background:var(--surface);color:var(--danger);border-color:var(--danger)}
+.btn.del:hover{background:var(--danger-bg);filter:none}
+label,legend{font-weight:600}
+.field{display:grid;gap:var(--s1);min-width:0;align-content:start}
+.hint{font-weight:400;font-size:15px;color:var(--text-muted)}
+input,select,textarea{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--border-input);border-radius:var(--r-sm);padding:var(--s2) var(--s3);width:100%;min-height:44px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:2px 0 0;accent-color:var(--accent)}
+.check{display:flex;gap:var(--s3);align-items:flex-start;font-weight:400;min-height:32px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:var(--s2);min-width:0}
+legend{padding:0;margin-bottom:var(--s2)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s4)}
+.err{color:var(--danger);font-weight:600;font-size:15px}
+[aria-invalid=true]{border:2px solid var(--danger)}
+textarea.letter{min-height:520px;font:400 16px/1.55 Georgia,"Times New Roman",serif;padding:var(--s5);resize:vertical}
+textarea[readonly]{background:var(--info-bg)}
+.note{border-radius:var(--r-sm);padding:var(--s3) var(--s4);background:var(--info-bg)}
+.note.warn{background:var(--warning-bg);color:var(--warning)}
+.note.bad{background:var(--danger-bg);color:var(--danger)}
+.note.ok{background:var(--success-bg);color:var(--success)}
+.note a{color:inherit}
+.tag{display:inline-block;font-size:15px;font-weight:600;padding:2px var(--s3);border-radius:var(--r-sm);background:var(--info-bg);color:var(--text)}
+.tag.warn{background:var(--warning-bg);color:var(--warning)}
+.tag.bad{background:var(--danger-bg);color:var(--danger)}
+.tag.ok{background:var(--success-bg);color:var(--success)}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list>li{padding:var(--s4) 0;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:space-between;align-items:center}
+ul.list>li:first-child{border-top:0;padding-top:0}
+ul.list>li:last-child{padding-bottom:0}
+.grow{flex:1 1 260px;min-width:0;overflow-wrap:anywhere}
+h1,h2{overflow-wrap:anywhere}
+ol.steps{margin:0;padding-left:1.4em;display:grid;gap:var(--s2)}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:var(--s3)}
+#toast{position:fixed;left:50%;bottom:var(--s5);transform:translateX(-50%);background:var(--text);color:#fff;padding:var(--s3) var(--s5);border-radius:var(--r-sm);max-width:calc(100vw - 32px);z-index:5}
+#toast:empty{display:none}
+#print{display:none}
+footer{max-width:920px;margin:0 auto;padding:0 var(--s4) var(--s6)}
+@media print{
+  @page{margin:18mm 20mm}
+  body{background:#fff}
+  body>*:not(#print){display:none!important}
+  #print{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:400 11pt/1.32 Georgia,"Times New Roman",serif;color:#000}
+}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{text-align:left;padding:var(--s2) var(--s3);border-top:1px solid var(--border);vertical-align:top}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s3);border-radius:var(--r-sm);background:var(--danger-bg);color:var(--danger);font-weight:600;text-decoration:none}
+details.panel>summary{display:list-item;font-size:20px}
+.barra{position:sticky;bottom:0;border:2px solid var(--accent);z-index:3;padding:var(--s3)}.barra .pie{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;justify-content:space-between}.barra .check{margin:0}.barra p{margin:0}.barra .err:empty{display:none}.barra .btn{padding-left:12px;padding-right:12px}
+.sub{border-top:1px solid var(--border);padding-top:var(--s3)}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="#inicio">Mi Crédito en Orden</a>
+  <nav aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#informe">Mi lista</a><a href="#errores">Cartas a burós</a><a href="#reclamos">Reclamos</a><a href="#servicios">Cancelar</a><a href="#datos">Mis datos y copia</a></nav>
+</div></header>
+<div class="quien" id="quien" hidden><label for="sel-p">Estás viendo a</label><select id="sel-p"></select></div>
+<main id="app" tabindex="-1"></main>
+<footer class="small muted"><p>Herramienta personal para organizar tus disputas y cancelaciones. No es asesoría legal y no promete subir tu puntaje.</p></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="print" aria-hidden="true"></div>
+<script type="application/json" id="semilla"></script>
+<script>
+'use strict';
+/* ---------- Datos ---------- */
+const CLAVE='mi-credito-en-orden';
+const BUROS={
+  EQ:{n:'Equifax',dir:'Equifax\nP.O. Box 740241\nAtlanta, GA 30374'},
+  EX:{n:'Experian',dir:'Experian\nP.O. Box 4500\nAllen, TX 75013'},
+  TU:{n:'TransUnion',dir:'TransUnion Consumer Solutions\nP.O. Box 2000\nChester, PA 19016-2000'}
+};
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+/* x: dato extra que pide. cta: si lleva número de cuenta. en/es: frase de la carta. */
+const TIPOS={
+  ajena:{t:'La cuenta no es mía',cta:1,en:()=>'I did not open this account and I do not recognize it.',es:()=>'Yo no abrí esta cuenta y no la reconozco.',pe:'Please delete it from my file.',ps:'Pido que la borren de mi archivo.'},
+  saldo:{t:'El saldo está mal',cta:1,x:'dinero',xl:'¿Cuál es el saldo correcto?',en:v=>`The balance shown is wrong. The correct balance is ${v}.`,es:v=>`El saldo que aparece está mal. El saldo correcto es ${v}.`,pe:'Please correct the balance.',ps:'Pido que corrijan el saldo.'},
+  tarde:{t:'Dice que pagué tarde, pero pagué a tiempo',cta:1,x:'mes',xl:'¿Qué mes está mal?',en:v=>`The report shows a late payment for ${v}. I made that payment on time.`,es:v=>`El informe muestra un pago tarde en ${v}. Yo hice ese pago a tiempo.`,pe:'Please remove the late mark.',ps:'Pido que quiten la marca de pago tarde.'},
+  pagada:{t:'Ya la pagué y sigue como deuda',cta:1,x:'fecha',xl:'¿Qué día la terminaste de pagar?',en:v=>`I paid this account in full on ${v}, but it is still reported as owed.`,es:v=>`Pagué esta cuenta por completo el ${v}, pero sigue apareciendo como deuda.`,pe:'Please update it to show a zero balance.',ps:'Pido que la actualicen con saldo cero.'},
+  cerrada:{t:'La cuenta está cerrada y sale abierta',cta:1,x:'fecha',xl:'¿Qué día se cerró?',en:v=>`This account was closed on ${v}, but it is reported as open.`,es:v=>`Esta cuenta se cerró el ${v}, pero aparece como abierta.`,pe:'Please update its status to closed.',ps:'Pido que cambien su estado a cerrada.'},
+  doble:{t:'La misma deuda sale dos veces',cta:1,en:()=>'The same debt is listed more than once in my report.',es:()=>'La misma deuda aparece más de una vez en mi informe.',pe:'Please remove the duplicate entry.',ps:'Pido que quiten la entrada repetida.'},
+  consulta:{t:'Una consulta que no autoricé',cta:0,x:'fecha',xl:'¿Qué fecha tiene la consulta?',en:v=>`My report lists an inquiry from this company dated ${v}. I did not authorize it.`,es:v=>`Mi informe muestra una consulta de esta empresa con fecha ${v}. Yo no la autoricé.`,pe:'Please remove this inquiry.',ps:'Pido que quiten esta consulta.'},
+  personal:{t:'Un dato personal está mal (nombre, dirección, empleo)',cta:0,x:'par',xl:'¿Qué dice y qué debe decir?',en:v=>`My personal information is wrong. The report says "${v[0]}". It should say "${v[1]}".`,es:v=>`Mi información personal está mal. El informe dice "${v[0]}". Debe decir "${v[1]}".`,pe:'Please correct this information.',ps:'Pido que corrijan este dato.'},
+  cierre:{t:'Marca un atraso después de que la cuenta cerró',cta:1,x:'fecha',xl:'¿Qué día se pagó y cerró?',en:v=>`The report shows a late payment dated after this account was paid and closed on ${v}.`,es:v=>`El informe marca un atraso con fecha posterior al día en que esta cuenta se pagó y cerró, el ${v}.`,pe:'Please remove that late mark.',ps:'Pido que quiten esa marca de atraso.'},
+  fechas:{t:'Una fecha de la cuenta está mal',cta:1,x:'par',xl:'¿Qué fecha dice y cuál debe decir? En inglés',en:v=>`A date on this account is wrong. The report says "${v[0]}". It should say "${v[1]}".`,es:v=>`Una fecha de esta cuenta está mal. El informe dice "${v[0]}". Debe decir "${v[1]}".`,pe:'Please verify the date of first delinquency with the company and correct the dates.',ps:'Pido que verifiquen con la empresa la fecha del primer atraso y corrijan las fechas.'},
+  vieja:{t:'Es negativa y tiene más de 7 años y medio',cta:1,x:'fecha',xl:'¿Qué día empezó el atraso que nunca se puso al día?',en:v=>`The delinquency on this account began on ${v}. It is too old to stay on my report.`,es:v=>`El atraso de esta cuenta empezó el ${v}. Es demasiado viejo para seguir en mi informe.`,pe:'Please delete this outdated information.',ps:'Pido que borren esta información vencida.'},
+  distinto:{t:'Los informes dicen cosas distintas',cta:1,x:'par',xl:'¿Qué dice cada uno? En inglés',en:v=>`This report says "${v[0]}". Another credit bureau reports "${v[1]}". Both cannot be right.`,es:v=>`Este informe dice "${v[0]}". Otro buró dice "${v[1]}". Los dos no pueden estar bien.`,pe:'Please verify this information with the company. Correct it, or delete it if it cannot be verified.',ps:'Pido que lo verifiquen con la empresa. Que lo corrijan, o que lo borren si no se puede verificar.'},
+  varios:{t:'Varios errores en una sola carta',cta:0,oculto:1,en:()=>'',es:()=>'',pe:'',ps:''},
+  otro:{t:'Otro error',cta:1,en:()=>'',es:()=>'',pe:'Please correct this information, or delete it if it cannot be verified.',ps:'Pido que lo corrijan, o que lo borren si no se puede verificar.'}
+};
+const RES={corregido:['Corregido','ok'],eliminado:['Borrado del informe','ok'],negado:['Dijeron que no','bad'],rechazado:['No quisieron investigar','bad']};
+/* Cada persona tiene sus datos y sus errores. db.persona y db.errores son los de la persona elegida. */
+const nuevaP=()=>({id:nuevoId(),nombre:'',calle:'',ciudad:'',informe:null,marcas:null,servicios:[],reclamos:[],errores:[]});
+const vacio=()=>{const x=nuevaP(),o={v:2,activa:x.id,personas:[x],copia:''},yo=()=>o.personas.find(q=>q.id===o.activa)||o.personas[0];
+  Object.defineProperties(o,{yo:{get:yo},persona:{get:yo,set:v=>{Object.assign(yo(),v)}},servicios:{get:()=>yo().servicios,set:v=>{yo().servicios=v}},reclamos:{get:()=>yo().reclamos,set:v=>{yo().reclamos=v}},errores:{get:()=>yo().errores,set:v=>{yo().errores=v}}});return o};
+const nomP=x=>x.nombre||'Persona sin nombre';
+const totalServ=o=>o.personas.reduce((n,x)=>n+x.servicios.length,0);
+const totalRec=o=>o.personas.reduce((n,x)=>n+x.reclamos.length,0);
+const totalErr=o=>o.personas.reduce((n,x)=>n+x.errores.length,0);
+let db, fallo='';
+
+const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+const esFecha=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return false;const d=new Date(s+'T00:00:00Z');return !isNaN(d)&&d.toISOString().slice(0,10)===s};
+const fec=s=>esFecha(s)?s:'';
+const nuevoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function limpiarBuro(b){b=b&&typeof b==='object'?b:{};return{carta:str(b.carta,20000),cartaMod:+b.cartaMod||0,enviada:fec(b.enviada),guia:str(b.guia,60),recibida:fec(b.recibida),plazo:b.plazo===45?45:30,respuesta:fec(b.respuesta),resultado:Object.hasOwn(RES,b.resultado)?b.resultado:'',notas:str(b.notas,4000),web:fec(b.web),webN:str(b.webN,80),tel:fec(b.tel),telN:str(b.telN,160)}}
+const MEDIOS={telefono:'Teléfono',web:'Página web o app',correo:'Correo electrónico',carta:'Carta',otro:'Otro'};
+const monto=v=>v!==''&&v!=null&&+v>=0&&+v<=1e6?String(+v):'';
+function limpiarServ(q,id){
+  if(!q||typeof q!=='object')throw Error('formato');
+  return{id,nombre:str(q.nombre,160),dir:str(q.dir,400),correo:str(q.correo,160),precio:monto(q.precio),cobro:fec(q.cobro),confirmada:fec(q.confirmada),despues:fec(q.despues),despuesMonto:monto(q.despuesMonto),carta:str(q.carta,20000),
+    contactos:(Array.isArray(q.contactos)?q.contactos:[]).filter(c=>c&&esFecha(c.fecha)).map(c=>({id:/^[a-z0-9]{4,30}$/.test(c.id)?c.id:nuevoId(),fecha:c.fecha,medio:Object.hasOwn(MEDIOS,c.medio)?c.medio:'otro',quien:str(c.quien,120),numero:str(c.numero,80),nota:str(c.nota,1000),envio:c.envio===true}))};
+}
+/* Cartas a empresas. f: fecha que pide. dl: días para mandar la carta desde esa fecha. res: días que tienen para responder. */
+const MOT={
+  vtodo:['Dudo de toda la deuda','I dispute this debt and ask you to verify it.','Disputo esta deuda y pido que la verifiquen.'],
+  vmonto:['La cuenta es mía, pero dudo de la cantidad','I dispute the amount and ask you to verify it.','Disputo la cantidad y pido que la verifiquen.'],
+  noauth:['No autoricé este cobro','I did not authorize this charge.','Yo no autoricé este cobro.'],
+  norecibi:['No recibí lo que pagué','I did not receive what I paid for.','No recibí lo que pagué.'],
+  dos:['Me cobraron dos veces','I was charged twice for the same purchase.','Me cobraron dos veces la misma compra.'],
+  cantidad:['La cantidad está mal','The amount charged is wrong.','La cantidad cobrada está mal.'],
+  devol:['No me pusieron un reembolso','A refund I was owed was not credited.','No me acreditaron un reembolso que me debían.'],
+  mtarde:['Reportan un atraso, pero pagué a tiempo','You report a late payment, but I paid on time.','Ustedes reportan un atraso, pero pagué a tiempo.'],
+  msaldo:['El saldo está mal','The balance you report is wrong.','El saldo que reportan está mal.'],
+  mpagada:['Ya la pagué','You report a debt that I already paid.','Reportan una deuda que ya pagué.'],
+  majena:['No es mía','This account is not mine.','Esta cuenta no es mía.'],
+  motro:['Otro error','The information you report is wrong.','La información que reportan está mal.'],
+  olvido:['Se me olvidó','It was an oversight.','Fue un olvido.'],
+  ingreso:['Gané menos dinero en ese tiempo','My income was lower at that time.','En ese tiempo gané menos dinero.'],
+  auto:['Falló el pago automático','There was a problem with my automatic payment.','Hubo un problema con mi pago automático.'],
+  familia:['Tuve una emergencia familiar','I had a family emergency.','Tuve una emergencia familiar.']
+};
+const REC={
+  tarjeta:{t:'Un cobro malo en mi tarjeta de crédito',re:'Billing error',rs:'Error de cobro',f:'¿Qué fecha tiene el primer estado de cuenta con ese cobro?',f2:'¿Qué día fue el cobro?',m:'¿De cuánto es el cobro?',mr:1,mot:['noauth','norecibi','dos','cantidad','devol'],dl:60,res:90,
+    ay:['Llama hoy a tu tarjeta. Si alguien la usó, pide que la cancelen.','La carta debe llegar antes de 60 días desde ese estado de cuenta.','Mándala a la dirección de "billing inquiries". No es la misma donde se paga.','Sigue pagando la parte que sí debes.']},
+  debito:{t:'Un cobro malo en mi cuenta de banco o tarjeta de débito',re:'Error in my account',rs:'Error en mi cuenta',f:'¿Qué fecha tiene el primer estado de cuenta con ese cobro?',f2:'¿Qué día fue el cobro?',m:'¿De cuánto es el cobro?',mr:1,mot:['noauth','dos','cantidad'],dl:60,res:45,
+    ay:['Llama hoy a tu banco. Con débito, esperar te puede costar dinero.','Avisa antes de 60 días desde ese estado de cuenta.','El banco puede pedir la carta en 10 días hábiles después de la llamada.','La investigación puede tardar 45 días. A veces llega a 90, por ejemplo con compras en tiendas.']},
+  validar:{t:'Un cobrador me pide una deuda y quiero pruebas',re:'Request to verify a debt',rs:'Pido que verifiquen una deuda',f:'¿Qué día recibiste su primer aviso?',m:'¿Cuánto dicen que debes?',dl:30,mot:['vtodo','vmonto'],
+    ay:['Manda la carta antes de 30 días desde su primer aviso. Así deben parar el cobro hasta responder.','Después de 30 días también puedes pedir pruebas, pero no están obligados a parar.','Úsala solo si dudas de la deuda o de la cantidad.','Si te llega una demanda, no la ignores. Busca un abogado.']},
+  cuentas:{t:'Reconozco la deuda, pero quiero que me aclaren el saldo',re:'Request for account information',rs:'Pido información de la cuenta',
+    ay:['No es una oferta de pago.','No pagues ni prometas nada por teléfono hasta tener la respuesta por escrito.','Si te llega una demanda, no la ignores. Busca un abogado.']},
+  copia:{t:'Quiero mi informe gratis de otro buró',re:'Request for my free consumer report',rs:'Pido mi informe gratis',res:15,
+    ay:['Es gratis. No pagues por tu propio informe.','Puede ser más rápido pedirlo en su página o por teléfono.','Escribe a mano tu fecha de nacimiento y tu Seguro Social, solo si te los piden. No los pongas en la app.','Incluye copia de tu identificación y una prueba de tu dirección.']},
+  directa:{t:'Una empresa reporta algo malo y quiero escribirle a ella',re:'Dispute of information you report',rs:'Disputa de información que ustedes reportan',mot:['mtarde','msaldo','mpagada','majena','motro'],res:30,
+    ay:['Usa la dirección que sale en tu informe para esa empresa.','Incluye copia de tus pruebas.','Manda también la disputa al buró. Eso te da más protección.']},
+  bondad:{t:'Sí pagué tarde y quiero pedir que me perdonen la marca',re:'Goodwill request',rs:'Pedido de buena voluntad',x:1,mot:['olvido','ingreso','auto','familia'],
+    ay:['Es un favor. La empresa puede decir que no.','Ayuda si ya estás al día y casi siempre pagas a tiempo.','Di la verdad. No digas que pagaste a tiempo si no fue así.']},
+  acuerdo:{t:'La deuda es mía y quiero ofrecer un acuerdo',re:'Offer to resolve an account',rs:'Oferta para resolver una cuenta',m:'¿Cuánto puedes pagar en total?',mr:1,
+    ay:['No pagues hasta tener el acuerdo por escrito.','Muchas empresas no aceptan borrar la cuenta. Pueden ponerla como pagada.','Si la deuda es vieja, un pago puede reiniciar el plazo para demandarte. Pregunta antes.','Si te perdonan una parte, puede contar para tus impuestos.']}
+};
+const RR={si:['Aceptaron','ok'],parte:['Aceptaron una parte','warn'],no:['Dijeron que no','bad']};
+function limpiarRec(q,id){
+  if(!q||typeof q!=='object'||!Object.hasOwn(REC,q.tipo))throw Error('formato');
+  const T=REC[q.tipo];
+  return{id,tipo:q.tipo,empresa:str(q.empresa,160),dir:str(q.dir,400),ult4:str(q.ult4,4).replace(/\D/g,''),monto:monto(q.monto),fecha:fec(q.fecha),fecha2:fec(q.fecha2),mes:/^\d{4}-(0[1-9]|1[0-2])$/.test(q.mes)?q.mes:'',motivo:T.mot?.includes(q.motivo)?q.motivo:'',ingles:str(q.ingles,2000),pruebas:str(q.pruebas,1000),carta:str(q.carta,20000),enviada:fec(q.enviada),guia:str(q.guia,60),recibida:fec(q.recibida),respuesta:fec(q.respuesta),resultado:Object.hasOwn(RR,q.resultado)?q.resultado:'',notas:str(q.notas,4000)};
+}
+/* Informe ya leído: cuentas, errores encontrados, consultas y datos personales. */
+const arr=(x,n)=>Array.isArray(x)?x.slice(0,n).filter(z=>z&&typeof z==='object'):[], idS=v=>/^[a-z0-9]{2,30}$/.test(v)?v:nuevoId();
+const listaB=x=>(Array.isArray(x)?x:[]).filter(k=>Object.hasOwn(BUROS,k));
+const limpiarItem=z=>({h:idS(z.h),emp:str(z.emp,200),en:str(z.en,1500),es:str(z.es,1500),pe:str(z.pe,500),ps:str(z.ps,500)});
+function limpiarInf(o){
+  if(!o||typeof o!=='object'||!esFecha(o.fecha))return null;
+  return{fecha:o.fecha,ver:+o.ver||0,cuentas:arr(o.cuentas,400).map(c=>{const buros={};
+      for(const k in BUROS)if(c.buros&&Object.hasOwn(c.buros,k)){const b=c.buros[k]||{},tarde={};for(const m in b.tarde||{})if(/^\d{4}-(0[1-9]|1[0-2])$/.test(m))tarde[m]=str(b.tarde[m],4);
+        buros[k]={saldo:str(b.saldo,20),estado:str(b.estado,80),venc:str(b.venc,20),dia:fec(b.dia),ult:fec(b.ult),cerr:fec(b.cerr),sale:str(b.sale,10),pag:+b.pag||0,tarde}}
+      return{id:idS(c.id),nombre:str(c.nombre,120),carta:str(c.carta,160),ult4:str(c.ult4,4).replace(/\D/g,''),ini:str(c.ini,8),abierta:fec(c.abierta),orig:str(c.orig,80),clase:['negativa','tarde'].includes(c.clase)?c.clase:'buena',dir:str(c.dir,300),plan:str(c.plan,600),prog:str(c.prog,300),mia:c.mia===true,tarde:c.tarde===true,cob:c.cob&&typeof c.cob==='object'?{n:str(c.cob.n,160),dir:str(c.cob.dir,400),monto:monto(c.cob.monto),fecha:fec(c.cob.fecha),hasta:fec(c.cob.hasta),en:str(c.cob.en,1500)}:null,en:str(c.en,600),buros}}),
+    otros:arr(o.otros,20).map(x=>({id:str(x.id,30),nota:str(x.nota,600)})),hall:arr(o.hall,100).filter(x=>Object.hasOwn(BUROS,x.buro)).map(x=>({...limpiarItem({...x,h:x.id}),id:idS(x.id),buro:x.buro,cta:str(x.cta,30),claro:x.claro===true,t:str(x.t,200),porque:str(x.porque,800),pruebas:(Array.isArray(x.pruebas)?x.pruebas:[]).slice(0,8).map(z=>str(z,160)),cubre:str(x.cubre,200),antes:str(x.antes,30)})),
+    consultas:arr(o.consultas,200).map(x=>({id:idS(x.id),empresa:str(x.empresa,120),fecha:fec(x.fecha),buros:listaB(x.buros),nota:str(x.nota,200),g:['pregunta','carro','cuenta'].includes(x.g)?x.g:'pregunta'})),
+    datos:arr(o.datos,60).map(x=>({id:idS(x.id),t:str(x.t,60),v:str(x.v,180),pide:str(x.pide,180),buros:listaB(x.buros)}))};
+}
+function limpiar(o){
+  if(!o||typeof o!=='object')throw Error('formato');
+  if(o.v===1&&o.persona&&typeof o.persona==='object')o={v:2,copia:o.copia,personas:[{...o.persona,errores:o.errores}]}; // copias de la primera version
+  if(o.v!==2||!Array.isArray(o.personas)||!o.personas.length)throw Error('formato');
+  const r=vacio(),ids=new Set(),unico=v=>{let id=/^[a-z0-9]{4,30}$/.test(v)?v:nuevoId();while(ids.has(id))id=nuevoId();ids.add(id);return id};
+  r.copia=fec(o.copia);
+  r.personas=o.personas.map(q=>{
+    if(!q||typeof q!=='object'||!Array.isArray(q.errores))throw Error('formato');
+    return{id:unico(q.id),nombre:str(q.nombre,120),calle:str(q.calle,200),ciudad:str(q.ciudad,200),informe:limpiarInf(q.informe),marcas:Array.isArray(q.marcas)?q.marcas.filter(z=>/^[a-z0-9]{2,40}$/.test(z)).slice(0,2000):null,servicios:(Array.isArray(q.servicios)?q.servicios:[]).map(z=>limpiarServ(z,unico(z?.id))),reclamos:(Array.isArray(q.reclamos)?q.reclamos:[]).map(z=>limpiarRec(z,unico(z?.id))),errores:q.errores.map(e=>{
+      if(!e||typeof e!=='object'||!Object.hasOwn(TIPOS,e.tipo))throw Error('formato');
+      const buros={};for(const k in BUROS)if(e.buros&&Object.hasOwn(e.buros,k))buros[k]=limpiarBuro(e.buros[k]);
+      return{id:unico(e.id),empresa:str(e.empresa,160),ult4:str(e.ult4,4).replace(/\D/g,''),tipo:e.tipo,extra:Array.isArray(e.extra)?e.extra.slice(0,2).map(x=>str(x,200)):[],ingles:str(e.ingles,2000),pruebas:str(e.pruebas,4000),mod:+e.mod||0,...(e.tipo==='varios'?{items:arr(e.items,150).map(limpiarItem)}:{}),buros};
+    })};
+  });
+  r.activa=r.personas.some(q=>q.id===o.activa)?o.activa:r.personas[0].id;
+  return r;
+}
+function cargar(){
+  let t=null;
+  try{t=localStorage.getItem(CLAVE)}catch{fallo='Este navegador no deja guardar datos. Prueba con Chrome o Edge, en una ventana normal.';return}
+  if(!t){db=vacio();return}
+  try{db=limpiar(JSON.parse(t))}catch{
+    db=vacio();
+    try{localStorage.setItem(CLAVE+'-danado-'+Date.now(),t)}catch{}
+    fallo='No pude leer tus datos guardados. Aparté lo que había, sin borrarlo. Si tienes una copia, ábrela en "Mis datos y copia".';
+  }
+}
+function guardar(){
+  try{localStorage.setItem(CLAVE,JSON.stringify(db));return true}
+  catch{fallo='No se pudo guardar el último cambio. Baja una copia ahora, en "Mis datos y copia".';return false}
+}
+
+/* ---------- Fechas ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const hoy=()=>{const d=new Date();return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`};
+const sumar=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const dias=(a,b)=>Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/864e5);
+const fEs=s=>{const[a,m,d]=s.split('-');return `${+d} de ${MES[m-1]} de ${a}`};
+const fEn=s=>{const[a,m,d]=s.split('-');return `${MON[m-1]} ${+d}, ${a}`};
+const nd=n=>n===1?'1 día':n+' días';
+
+/* ---------- Estado de cada disputa ---------- */
+const limite=b=>b.recibida?sumar(b.recibida,b.plazo):'';
+function estado(b){
+  if(b.resultado)return{k:'fin',t:RES[b.resultado][0],c:RES[b.resultado][1],o:9,q:b.resultado==='negado'||b.resultado==='rechazado'?'Mira qué puedes hacer ahora.':'Pide un informe nuevo y confirma el cambio.'};
+  if(!b.enviada)return{k:'carta',t:'Falta enviar la carta',c:'',o:3,q:'Revisa la carta, imprímela y envíala.'};
+  if(!b.recibida)return{k:'camino',t:'Carta enviada',c:'',o:2,q:`Enviada el ${fEs(b.enviada)}. Cuando la reciban, anota la fecha.`};
+  const f=limite(b),n=dias(hoy(),f);
+  if(n<0)return{k:'tarde',t:'Plazo vencido',c:'bad',o:0,q:`El plazo terminó el ${fEs(f)}. El aviso puede tardar 5 días hábiles más.`};
+  return{k:'espera',t:n===0?'El plazo termina hoy':n===1?'Falta 1 día':`Faltan ${n} días`,c:'warn',o:1,q:`Fecha límite: ${fEs(f)}.`};
+}
+
+/* ---------- Carta (texto propio) ---------- */
+function extraTxt(e,l){
+  const x=e.extra;
+  switch(TIPOS[e.tipo].x){
+    case'dinero':return '$'+Number(x[0]).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    case'mes':return l==='en'?`${MON[x[0]-1]} ${x[1]}`:`${MES[x[0]-1]} de ${x[1]}`;
+    case'fecha':return l==='en'?fEn(x[0]):fEs(x[0]);
+    case'par':return x;
+  }
+  return '';
+}
+const lineas=s=>s.split('\n').map(x=>x.trim()).filter(Boolean);
+function carta(e,k,l){
+  const T=TIPOS[e.tipo],p=db.persona,en=l==='en',f=en?fEn(hoy()):fEs(hoy()),v=extraTxt(e,l),pr=lineas(e.pruebas);
+  const razon=[T[l](v),e.ingles].filter(Boolean).join(' ');
+  const L=[p.nombre,p.calle,p.ciudad,'',f,'',BUROS[k].dir,''];
+  if(e.tipo==='varios'){
+    L.push(en?'Re: Errors in my credit report':'Asunto: Errores en mi informe de crédito','',en?'To whom it may concern:':'A quien corresponda:','',en?`I reviewed my ${BUROS[k].n} credit report. I am disputing the items listed below. Please investigate each one and fix it.`:`Revisé mi informe de crédito de ${BUROS[k].n}. Disputo los puntos de esta lista. Les pido que investiguen cada uno y lo arreglen.`,'');
+    (e.items||[]).forEach((x,i)=>L.push(`${i+1}. ${x.emp}`,(en?'What is wrong: ':'Qué está mal: ')+(en?x.en:x.es),(en?'What I am asking for: ':'Qué pido: ')+(en?x.pe:x.ps),''));
+    L.push(en?'Please send me the results of your investigation in writing at the address above.':'Por favor envíenme el resultado por escrito a la dirección de arriba.','');
+    if(pr.length)L.push(en?'I am enclosing copies of:':'Incluyo copias de:',...pr.map(x=>'- '+x),'');
+    L.push((en?'Date of birth':'Fecha de nacimiento')+': ____________________',(en?'Social Security number':'Número de Seguro Social')+': ____________________','',en?'Thank you,':'Gracias,','','','',p.nombre);
+    return L.join('\n');
+  }
+  if(en){
+    L.push('Re: Error in my credit report','','To whom it may concern:','',`I reviewed my ${BUROS[k].n} credit report and found an error. I am asking you to investigate it and fix it.`,'');
+    L.push((T.cta||e.tipo==='consulta'?'Company: ':'Item: ')+(e.empresa||'Personal information'));
+    if(T.cta&&e.ult4)L.push('Account number ending in: '+e.ult4);
+    L.push('','What is wrong: '+razon,'','What I am asking for: '+T.pe,'','Please send me the results of your investigation in writing at the address above.','');
+    if(pr.length)L.push('I am enclosing copies of:',...pr.map(x=>'- '+x),'');
+    L.push('Date of birth: ____________________','Social Security number: ____________________','');
+    L.push('Thank you,','','','',p.nombre);
+  }else{
+    L.push('Asunto: Error en mi informe de crédito','','A quien corresponda:','',`Revisé mi informe de crédito de ${BUROS[k].n} y encontré un error. Les pido que lo investiguen y lo arreglen.`,'');
+    L.push((T.cta||e.tipo==='consulta'?'Empresa: ':'Dato: ')+(e.empresa||'Información personal'));
+    if(T.cta&&e.ult4)L.push('Número de cuenta que termina en: '+e.ult4);
+    L.push('','Qué está mal: '+razon,'','Qué pido: '+T.ps,'','Por favor envíenme el resultado por escrito a la dirección de arriba.','');
+    if(pr.length)L.push('Incluyo copias de:',...pr.map(x=>'- '+x),'');
+    L.push('Fecha de nacimiento: ____________________','Número de Seguro Social: ____________________','');
+    L.push('Gracias,','','','',p.nombre);
+  }
+  return L.join('\n');
+}
+const textoDe=(e,k)=>e.buros[k].carta||carta(e,k,'en');
+const personaLista=()=>db.persona.nombre&&db.persona.calle&&db.persona.ciudad;
+/* Frena números que parecen Seguro Social o cuenta completa. */
+const delicado=s=>/\b\d{3}[- ]\d{2}[- ]\d{4}\b/.test(s)||/(?:\d[ -]?){12,}\d/.test(s)||/\b\d{9}\b/.test(s);
+const AVISO_NUM='Aquí hay un número largo. Parece un Seguro Social o una cuenta completa. Quítalo.';
+
+/* ---------- Cancelar servicios ---------- */
+const buscarS=id=>db.servicios.find(x=>x.id===id);
+const pedida=q=>q.contactos.map(c=>c.fecha).sort()[0]||'';
+const envioDe=q=>q.contactos.find(c=>c.envio);
+const usd=v=>'$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function estadoS(q){
+  if(q.despues)return{k:'cobro',t:'Te cobraron después',c:'bad',o:0,q:`Cobro del ${fEs(q.despues)}${q.despuesMonto!==''?' por '+usd(q.despuesMonto):''}. Mira qué puedes hacer.`};
+  if(q.confirmada)return{k:'fin',t:'Cancelado',c:'ok',o:9,q:`Confirmado el ${fEs(q.confirmada)}. Revisa tu banco el próximo mes.`};
+  const n=q.cobro?dias(hoy(),q.cobro):null,cb=n===null?'':n<0?` El cobro era el ${fEs(q.cobro)}. Revisa si te cobraron.`:` Próximo cobro: ${fEs(q.cobro)}.`,pronto=n!==null&&n>=0&&n<=7;
+  if(pedida(q))return{k:'pedida',t:'Falta la confirmación',c:'warn',o:pronto?1:2,q:'Pide un número o un correo que diga que está cancelado.'+cb};
+  return{k:'pedir',t:pronto?(n===0?'El cobro es hoy':'Cobro en '+nd(n)):'Falta pedir la cancelación',c:pronto?'bad':'',o:pronto?0:3,q:'Pide la cancelación y anota con quién hablaste.'+cb};
+}
+function cartaS(q,l){
+  const p=db.persona,en=l==='en',L=[p.nombre,p.calle,p.ciudad,'',en?fEn(hoy()):fEs(hoy()),'',q.nombre,...lineas(q.dir),''];
+  if(en){L.push('Re: Cancellation of my service','','To whom it may concern:','','Please cancel my service and turn off automatic renewal as of today.','','Name on the account: '+p.nombre);
+    if(q.correo)L.push('Email on the account: '+q.correo);
+    L.push('','I no longer authorize you to charge my card or bank account for this service.','','Please confirm the cancellation in writing. Include the date it took effect and a confirmation number.','','Thank you,','','','',p.nombre);
+  }else{L.push('Asunto: Cancelación de mi servicio','','A quien corresponda:','','Por favor cancelen mi servicio y apaguen la renovación automática a partir de hoy.','','Nombre en la cuenta: '+p.nombre);
+    if(q.correo)L.push('Correo de la cuenta: '+q.correo);
+    L.push('','Ya no les autorizo a cobrar a mi tarjeta o cuenta de banco por este servicio.','','Por favor confirmen la cancelación por escrito. Incluyan la fecha en que quedó cancelado y un número de confirmación.','','Gracias,','','','',p.nombre);}
+  return L.join('\n');
+}
+
+/* ---------- Cartas a empresas ---------- */
+const buscarR=id=>db.reclamos.find(x=>x.id===id);
+const buscarC=id=>buscarS(id)||buscarR(id);
+const cartaC=(q,l)=>q.tipo?cartaR(q,l):cartaS(q,l);
+const limR=q=>q.recibida&&REC[q.tipo].res?sumar(q.recibida,REC[q.tipo].res):'';
+function estadoR(q){
+  const T=REC[q.tipo];
+  if(q.resultado)return{k:'fin',t:RR[q.resultado][0],c:RR[q.resultado][1],o:9,q:q.resultado==='no'?'Mira qué puedes hacer ahora.':'Confirma que cumplieron. Guarda su respuesta.'};
+  if(q.enviada){
+    const f=limR(q);if(!f)return{k:'camino',t:'Esperando respuesta',c:'',o:2,q:`Enviada el ${fEs(q.enviada)}.${T.res?' Cuando la reciban, anota la fecha.':''}`};
+    const n=dias(hoy(),f);return n<0?{k:'tarde',t:'Plazo vencido',c:'bad',o:0,q:`Debían responder antes del ${fEs(f)}.`}:{k:'espera',t:n===0?'El plazo termina hoy':n===1?'Falta 1 día':`Faltan ${n} días`,c:'warn',o:1,q:`Deben responder antes del ${fEs(f)}.`};
+  }
+  if(T.dl&&q.fecha){const f=sumar(q.fecha,T.dl),n=dias(hoy(),f);
+    if(n<0)return{k:'carta',t:'Pasaron los '+T.dl+' días',c:'bad',o:1,q:'Todavía puedes escribir, pero quizás ya no tienes la misma protección.'};
+    return{k:'carta',t:n===0?'Último día para que llegue':'Debe llegar en '+nd(n),c:n<=10?'bad':'warn',o:n<=10?0:1,q:`La carta debe llegar antes del ${fEs(f)}.`}}
+  return{k:'carta',t:'Falta enviar la carta',c:'',o:3,q:'Revisa la carta, imprímela y envíala.'};
+}
+function cartaR(q,l){
+  const T=REC[q.tipo],p=db.persona,en=l==='en',D=x=>en?fEn(x):fEs(x),M=q.motivo?MOT[q.motivo][en?1:2]:'',mm=q.mes?`${(en?MON:MES)[+q.mes.slice(5)-1]}${en?' ':' de '}${q.mes.slice(0,4)}`:'',$m=q.monto!==''?usd(q.monto):'',pr=lineas(q.pruebas);
+  const L=[p.nombre,p.calle,p.ciudad,'',D(hoy()),'',q.empresa,...lineas(q.dir),'',(en?'Re: ':'Asunto: ')+(en?T.re:T.rs)];
+  if(q.ult4)L.push((en?'Account number ending in: ':'Número de cuenta que termina en: ')+q.ult4);
+  L.push('',en?'To whom it may concern:':'A quien corresponda:','');
+  const P=(a,b)=>L.push(en?a:b,''),X=()=>{if(q.ingles)L.push(q.ingles,'')};
+  if(q.tipo==='tarjeta'||q.tipo==='debito'){
+    P(`I am writing to dispute a charge of ${$m} dated ${D(q.fecha2)}.`,`Escribo para disputar un cobro de ${$m} con fecha del ${D(q.fecha2)}.`);
+    P(`${M} It appears on my statement dated ${D(q.fecha)}.`,`${M} Aparece en mi estado de cuenta del ${D(q.fecha)}.`);X();
+    P('Please investigate this error, correct it, and refund any related fees or interest.','Pido que investiguen este error, lo corrijan y devuelvan los cargos o intereses relacionados.');
+    P('Please send me the result in writing.','Por favor envíenme el resultado por escrito.');
+  }else if(q.tipo==='validar'){
+    P(`I received your notice on ${D(q.fecha)}${$m?` about a debt of ${$m}`:' about a debt'}. ${M||MOT.vtodo[1]}`,`Recibí su aviso el ${D(q.fecha)}${$m?` sobre una deuda de ${$m}`:' sobre una deuda'}. ${M||MOT.vtodo[2]}`);X();
+    P('Please send me:\n- The name and address of the original creditor\n- An itemized amount, with interest, fees and payments\n- Copies of documents that show I owe this debt\n- The date of the first missed payment','Por favor envíenme:\n- El nombre y la dirección del acreedor original\n- La cantidad detallada, con intereses, cargos y pagos\n- Copias de documentos que muestren que debo esta deuda\n- La fecha del primer pago atrasado');
+    P('Please stop collection until you send me this information. This letter is not an admission that I owe '+(q.motivo==='vmonto'?'this amount.':'this debt.'),'Pido que paren el cobro hasta enviarme esta información. Esta carta no acepta que debo '+(q.motivo==='vmonto'?'esta cantidad.':'esta deuda.'));
+  }else if(q.tipo==='cuentas'){
+    P('I am writing about this account. I need clear information about the balance.','Escribo sobre esta cuenta. Necesito información clara del saldo.');X();
+    P('Please send me in writing:\n- An itemized balance, with all interest, fees, payments and credits\n- The date and source of any payment or adjustment\n- The name of the original creditor and the original account number\n- The date of the first missed payment','Por favor envíenme por escrito:\n- El saldo detallado, con intereses, cargos, pagos y créditos\n- La fecha y el origen de cada pago o ajuste\n- El nombre del acreedor original y el número de la cuenta original\n- La fecha del primer pago atrasado');
+    P('This letter is not a promise to pay or an admission that I owe this amount.','Esta carta no es una promesa de pago ni acepta que debo esta cantidad.');
+  }else if(q.tipo==='copia'){
+    P('Please send me a free copy of everything in my file, including the sources of the information and every company that asked for it.','Por favor envíenme una copia gratis de todo lo que hay en mi archivo. Incluyan de dónde viene la información y cada empresa que la pidió.');
+    P('If you have no file about me, please tell me in writing.','Si no tienen un archivo mío, por favor díganmelo por escrito.');X();
+    P('Please send it to my address above.','Por favor envíenlo a mi dirección de arriba.');
+    P('Date of birth: ____________________\nSocial Security number: ____________________','Fecha de nacimiento: ____________________\nSeguro Social: ____________________');
+  }else if(q.tipo==='directa'){
+    P('You report information about this account to the credit bureaus. It is not correct.','Ustedes reportan información de esta cuenta a los burós de crédito. No es correcta.');
+    P('What is wrong: '+M,'Qué está mal: '+M);X();
+    P('Please investigate, and correct or delete this information with every credit bureau you report to. Please send me the result in writing.','Pido que investiguen, y que corrijan o borren esta información en todos los burós a los que reportan. Por favor envíenme el resultado por escrito.');
+  }else if(q.tipo==='bondad'){
+    P(`I paid this account late in ${mm}. ${M} I take responsibility for it.`,`Pagué tarde esta cuenta en ${mm}. ${M} Acepto mi responsabilidad.`);X();
+    P('I ask you, as a courtesy, to remove that late mark from my credit reports. I know you are not required to do it.','Les pido, como cortesía, que quiten esa marca de atraso de mis informes de crédito. Sé que no están obligados a hacerlo.');
+    P('Thank you for considering my request. Please reply in writing.','Gracias por considerar mi pedido. Por favor respondan por escrito.');
+  }else{
+    P(`I would like to resolve this account. I can pay a total of ${$m}.`,`Quisiera resolver esta cuenta. Puedo pagar un total de ${$m}.`);X();
+    P('In return, I ask you to:\n- Accept this amount as full payment\n- Ask the credit bureaus to delete this account from my reports\n- If you cannot delete it, tell me how you will report it','A cambio, les pido que:\n- Acepten esta cantidad como pago completo\n- Pidan a los burós que borren esta cuenta de mis informes\n- Si no la pueden borrar, me digan cómo la van a reportar');
+    P('Please send me the agreement in writing before I pay. This letter is only an offer. It is not an admission that I owe this debt or a promise to pay.','Por favor envíenme el acuerdo por escrito antes de que yo pague. Esta carta es solo una oferta. No acepta que debo la deuda ni es una promesa de pago.');
+  }
+  if(pr.length)L.push(en?'I am enclosing copies of:':'Incluyo copias de:',...pr.map(x=>'- '+x),'');
+  L.push(en?'Thank you,':'Gracias,','','','',p.nombre);
+  return L.join('\n');
+}
+
+/* ---------- Pantallas ---------- */
+const $=(s,r=document)=>r.querySelector(s), app=$('#app');
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LINK=(u,t)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+/* Canales oficiales. noWeb: lo que ese buró no resuelve por internet (q: consultas, d: datos personales con papeles). */
+const CANAL={
+  EQ:{web:'https://www.equifax.com/personal/credit-report-services/credit-dispute/',tel:'888-378-4329',th:'Sale en tu informe de Equifax.',noWeb:'',sube:'Al hacer la disputa puedes subir tus papeles.'},
+  EX:{web:'https://www.experian.com/disputes/main.html',tel:'888-397-3742',th:'Compáralo con el número de tu informe de Experian.',noWeb:'q',sube:'Puedes subir tus papeles con la disputa.'},
+  TU:{web:'https://www.transunion.com/credit-disputes/dispute-your-credit',tel:'800-916-8800',th:'De lunes a viernes de 8 a.m. a 10 p.m., y fines de semana de 8 a.m. a 5 p.m., hora del Este.',noWeb:'qd',sube:'Acepta hasta 5 archivos PDF o JPG. Entre todos, no más de 5 MB. Hazlo todo de una vez, sin salir.'}
+};
+const puntosDe=(e,k)=>e.tipo==='varios'?e.items.map(x=>({emp:x.emp,en:`${x.en} ${x.pe}`,es:`${x.es} ${x.ps}`,c:/^Inquiry by /.test(x.emp)?'q':/^Personal information/.test(x.emp)?'d':''})):null;
+function pCanales(e,k){
+  const b=e.buros[k],C=CANAL[k],n=BUROS[k].n,P=puntosDe(e,k)||[{emp:e.empresa||'My report',en:'',es:'',c:e.tipo==='consulta'?'q':''}],si=P.filter(x=>!x.c||!C.noWeb.includes(x.c)),no=P.filter(x=>x.c&&C.noWeb.includes(x.c)),que=[...new Set(no.map(x=>x.c==='q'?'consultas':'direcciones y empleos'))].join(' y ');
+  const cp=x=>x.en?`<li><b>${h(x.emp)}.</b> ${h(x.es)} <button class="btn sec" type="button" data-a="copiar-p" data-t="${h((x.emp+'. '+x.en).slice(0,1500))}" aria-label="Copiar en inglés: ${h(x.emp)}">Copiar en inglés</button></li>`:'';
+  return `<section class="panel" id="canales"><h2>Cómo enviarla a ${n}</h2><p>${n} recibe disputas por internet, por teléfono y por correo. No encontré un email oficial para disputas. No mandes tus datos a un email que diga serlo.</p>
+  <details><summary><b>1. Por correo certificado</b></summary><div class="stack" style="margin-top:12px"><p>Es la que deja mejor prueba. Sirve para todos los puntos.</p><p class="pre">${h(BUROS[k].dir)}</p><p>Sigue la lista "Antes de cerrar el sobre", más abajo.</p></div></details>
+  <details><summary><b>2. Por internet</b></summary><div class="stack" style="margin-top:12px">${si.length?`<ol class="steps"><li>Toca "Imprimir carta" y elige "Guardar como PDF".</li><li>Entra en ${LINK(C.web,'la página de disputas de '+n)}. Puede pedirte abrir una cuenta gratis. Lee las condiciones. No tienes que comprar nada.</li><li>Busca cada cuenta y pega su explicación.</li><li>${C.sube}</li><li>Guarda el número de confirmación.</li></ol>${si.some(x=>x.en)?`<h3>Para pegar</h3><ol class="steps">${si.map(cp).join('')}</ol>`:''}`:'<p>Nada de esta carta va por internet.</p>'}${no.length?`<p class="note warn">Por internet no: ${que} (${no.length}). ${n} pide hacerlo por teléfono o por correo${k==='TU'&&no.some(x=>x.c==='d')?' si vas a mandar papeles':''}.</p>`:''}</div></details>
+  <details><summary><b>3. Por teléfono</b></summary><div class="stack" style="margin-top:12px"><p><b><a href="tel:+1${C.tel.replace(/-/g,'')}">${C.tel}</a></b>. ${C.th}</p><ol class="steps"><li>Ten a mano tu informe y esta carta. Pueden pedirte tu Seguro Social para encontrarte. Dalo solo si tú marcaste el número.</li><li>Si prefieres español, di: <span lang="en">"Spanish, please."</span></li><li>Pide el número de disputa y el nombre de la persona.</li></ol>
+  <h3>Qué decir</h3><p>"Quiero disputar ${P.length===1?'un punto':P.length+' puntos'} de mi informe. Le leo cada uno. Mándeme el resultado por escrito."</p><p lang="en">"I want to dispute ${P.length===1?'one item':P.length+' items'} on my credit report. I will read each one. Please send me the results in writing."</p>${P.some(x=>x.en)?`<ol class="steps">${P.map(x=>`<li><b>${h(x.emp)}.</b> ${h(x.es)}</li>`).join('')}</ol>`:''}</div></details>
+  <p class="note">Si la mandas por más de un medio, hazlo el mismo día y con los mismos puntos. No la repitas mientras investigan: pueden tratarla como repetida.</p>
+  <form id="f-canal" class="stack" data-id="${e.id}" data-k="${k}" novalidate><h3>Anota lo que hiciste</h3><div class="two">
+  <div class="field"><label for="cw">Día que la mandé por internet</label><input type="date" id="cw" name="web" max="${hoy()}" value="${b.web}"></div>
+  <div class="field"><label for="cwn">Número de confirmación</label><input id="cwn" name="webN" maxlength="80" autocomplete="off" value="${h(b.webN)}"></div>
+  <div class="field"><label for="ct">Día que llamé</label><input type="date" id="ct" name="tel" max="${hoy()}" value="${b.tel}"></div>
+  <div class="field"><label for="ctn">Número de disputa y con quién hablé</label><input id="ctn" name="telN" maxlength="160" autocomplete="off" value="${h(b.telN)}"></div></div>
+  <div class="err" role="alert"></div><div class="row"><button class="btn sec" type="submit">Guardar</button></div><p class="small muted">Cuando la pongas en el correo, toca "Hoy la envié", arriba.</p></form></section>`;
+}
+const nombreDe=e=>e.tipo==='varios'?'Carta para '+BUROS[Object.keys(e.buros)[0]].n+': '+e.items.length+(e.items.length===1?' punto':' puntos'):e.empresa||'Información personal';
+const tag=s=>`<span class="tag ${s.c}">${h(s.t)}</span>`;
+const buscar=id=>db.errores.find(e=>e.id===id);
+let sucio=false, rutaAct='';
+
+function pFamilia(){
+  const o=db.personas.filter(x=>x!==db.yo&&(x.errores.length||x.servicios.length||x.reclamos.length));if(!o.length)return'';
+  return `<section class="panel"><h2>El resto de la familia</h2><ul class="list">${o.map(x=>{const ss=[...x.errores.flatMap(e=>Object.values(e.buros).map(estado)),...x.servicios.map(estadoS),...x.reclamos.map(estadoR)].filter(z=>z.k!=='fin').sort((a,b)=>a.o-b.o);return `<li><div class="grow stack" style="gap:4px"><h3>${h(nomP(x))}</h3><p>${ss.length?tag(ss[0]):'<span class="tag ok">Nada pendiente</span>'}</p><p class="small muted">${ss.length===1?'1 caso abierto':ss.length+' casos abiertos'}</p></div><button class="btn sec" data-a="ver-p" data-id="${x.id}" aria-label="Ver a ${h(nomP(x))}">Ver</button></li>`}).join('')}</ul></section>`;
+}
+const liServ=q=>{const z=estadoS(q);return `<li><div class="grow stack" style="gap:4px"><h3>${h(q.nombre)}${q.precio!==''?`, ${usd(q.precio)} al mes`:''}</h3><p>${tag(z)}</p><p class="small muted">${h(z.q)}</p></div><a class="btn sec" href="#servicio/${q.id}" aria-label="Ver ${h(q.nombre)}">Ver</a></li>`};
+const ordS=()=>[...db.servicios].sort((a,b)=>estadoS(a).o-estadoS(b).o||(a.cobro||'9').localeCompare(b.cobro||'9'));
+function pServInicio(){const o=ordS().filter(q=>estadoS(q).k!=='fin');return o.length?`<section class="panel"><h2>Servicios por cancelar (${o.length})</h2><ul class="list">${o.map(liServ).join('')}</ul></section>`:''}
+function pServicios(){
+  return `<div class="head"><h1>Cancelar servicios</h1><a class="btn" href="#nuevo-servicio">Agregar un servicio</a></div>
+  <section class="panel">${db.servicios.length?`<ul class="list">${ordS().map(liServ).join('')}</ul>`:'<p>Anota aquí una suscripción que quieras cancelar. La app te hace la carta y guarda tus pruebas.</p>'}</section>`;
+}
+function pFormS(id){
+  const q=id?buscarS(id):{nombre:'',dir:'',correo:'',precio:'',cobro:''};if(!q)return noHay();
+  return `<h1>${id?'Corregir servicio':'Agregar un servicio'}</h1><form class="panel" id="f-serv" data-id="${id||''}" novalidate>
+  <div class="field"><label for="snombre">Nombre de la empresa</label><input id="snombre" name="nombre" maxlength="160" value="${h(q.nombre)}"></div>
+  <div class="two"><div class="field"><label for="sprecio">Cuánto cobra al mes, en dólares <span class="hint">Opcional</span></label><input id="sprecio" name="precio" type="number" min="0" step="0.01" inputmode="decimal" value="${h(q.precio)}"></div>
+  <div class="field"><label for="scobro">Día del próximo cobro <span class="hint">Opcional</span></label><input id="scobro" name="cobro" type="date" value="${q.cobro}"></div></div>
+  <div class="field"><label for="scorreo">Correo que usas en esa cuenta <span class="hint">Opcional. Sale en la carta.</span></label><input id="scorreo" name="correo" type="email" maxlength="160" autocomplete="off" value="${h(q.correo)}"></div>
+  <div class="field"><label for="sdir">Dirección de la empresa <span class="hint">Opcional. Búscala en su página oficial.</span></label><textarea id="sdir" name="dir" rows="3" maxlength="400">${h(q.dir)}</textarea></div>
+  <p class="small muted">No escribas contraseñas ni números de tarjeta.</p>
+  <div id="msg" class="err" role="alert"></div><div class="row"><button class="btn" type="submit">Guardar servicio</button><a class="btn sec" href="#${id?'servicio/'+id:'servicios'}">Cancelar</a></div></form>`;
+}
+function pServicio(id){
+  const q=buscarS(id);if(!q)return noHay();const z=estadoS(q),cs=[...q.contactos].sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  return `<div class="head"><div class="stack grow" style="gap:4px"><h1>${h(q.nombre)}</h1><p>${tag(z)}</p></div><div class="row"><a class="btn sec" href="#editar-servicio/${q.id}">Corregir</a><button class="btn del" data-a="borrar-s" data-id="${q.id}">Borrar</button></div></div>
+  <p>${h(z.q)}</p>
+  ${z.k==='cobro'?`<div class="note warn stack"><h3>Qué puedes hacer</h3><ol class="steps"><li>Guarda el estado de cuenta donde sale el cobro.</li><li>Reclama a la empresa. Dales la fecha y el número de tu cancelación.</li><li>Avisa pronto a tu banco o tarjeta. Hay plazos para reclamar.</li><li>Si no responden, repórtalo en ${LINK('https://reportfraud.ftc.gov/','ReportFraud.ftc.gov')}.</li></ol></div>`:''}
+  <section class="panel"><h2>Cómo cancelar</h2><ol class="steps"><li>Mira en su página oficial cómo piden que canceles. Algunas empresas no aceptan cartas o correos.</li><li>Hazlo antes del próximo cobro.</li><li>Pide un número de confirmación y anótalo aquí.</li><li>Pregunta si tu contrato cobra por cancelar antes de tiempo.</li></ol><div class="row"><a class="btn${q.contactos.length?' sec':''}" href="#carta-servicio/${q.id}">Ver carta de cancelación</a></div></section>
+  <section class="panel"><h2>Veces que pediste cancelar</h2>${cs.length?`<ul class="list">${cs.map(c=>`<li><div class="grow stack" style="gap:4px"><h3>${fEs(c.fecha)}, ${MEDIOS[c.medio].toLowerCase()}</h3>${c.quien?`<p>Hablé con: ${h(c.quien)}</p>`:''}${c.numero?`<p>Confirmación: ${h(c.numero)}</p>`:''}${c.nota?`<p class="small muted" style="white-space:pre-wrap">${h(c.nota)}</p>`:''}</div><button class="btn del" data-a="borrar-c" data-id="${q.id}" data-c="${c.id}" aria-label="Borrar lo del ${fEs(c.fecha)}">Borrar</button></li>`).join('')}</ul>`:'<p class="muted">Todavía no hay nada anotado.</p>'}</section>
+  <form class="panel" id="f-cont" data-id="${q.id}" novalidate><h2>Anotar una llamada o mensaje</h2><div class="two">
+  <div class="field"><label for="cfecha">Día</label><input id="cfecha" name="fecha" type="date" max="${hoy()}" value="${hoy()}"></div>
+  <div class="field"><label for="cmedio">¿Cómo?</label><select id="cmedio" name="medio">${Object.entries(MEDIOS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select></div>
+  <div class="field"><label for="cquien">¿Con quién hablaste?</label><input id="cquien" name="quien" maxlength="120" autocomplete="off"></div>
+  <div class="field"><label for="cnumero">Número de confirmación</label><input id="cnumero" name="numero" maxlength="80" autocomplete="off"></div></div>
+  <div class="field"><label for="cnota">¿Qué te dijeron?</label><textarea id="cnota" name="nota" rows="2" maxlength="1000"></textarea></div>
+  <div class="err" role="alert"></div><div class="row"><button class="btn" type="submit">Anotar</button></div></form>
+  <form class="panel" id="f-fin" data-id="${q.id}" novalidate><h2>Cómo terminó</h2><div class="two">
+  <div class="field"><label for="fconf">Día que confirmaron la cancelación</label><input id="fconf" name="confirmada" type="date" max="${hoy()}" value="${q.confirmada}"></div>
+  <div class="field"><label for="fdes">Si te cobraron después, ¿qué día?</label><input id="fdes" name="despues" type="date" max="${hoy()}" value="${q.despues}"></div>
+  <div class="field"><label for="fmon">¿Cuánto te cobraron?</label><input id="fmon" name="despuesMonto" type="number" min="0" step="0.01" inputmode="decimal" value="${h(q.despuesMonto)}"></div></div>
+  <div class="err" role="alert"></div><div class="row"><button class="btn" type="submit">Guardar resultado</button></div></form>`;
+}
+function pCartaS(id){
+  const q=buscarC(id);if(!q)return noHay();const rec=!!q.tipo,en=rec?(q.enviada?{fecha:q.enviada}:null):envioDe(q),nom=rec?q.empresa:q.nombre;
+  if(!personaLista()&&!q.carta)return `<h1>Carta para ${h(nom)}</h1><section class="panel"><p>Falta tu nombre o tu dirección. Van en la carta.</p><div class="row"><a class="btn" href="#datos">Escribir mis datos</a></div></section>`;
+  return `<div class="head"><h1>Carta para ${h(nom)}</h1><a class="btn sec" href="#${rec?'reclamo':'servicio'}/${q.id}">Volver</a></div>
+  ${en?`<p class="note ok">Enviada el ${fEs(en.fecha)}. Aquí queda el texto que mandaste.</p>`:q.dir?'':'<p class="note">Falta la dirección de la empresa. También puedes copiar este texto en un correo o en su página.</p>'}
+  <section class="panel"><div class="field"><label for="txts">Texto de la carta, en inglés${en?'':' <span class="hint">Puedes cambiarlo. Se guarda solo.</span>'}</label><textarea id="txts" class="letter" lang="en" spellcheck="false" maxlength="20000" data-id="${q.id}"${en?' readonly':''}>${h(q.carta||cartaC(q,'en'))}</textarea></div>
+  <div id="msg" class="err" role="alert"></div>
+  <div class="row"><button class="btn" data-a="imprimir">Imprimir carta</button>${en?'':`<button class="btn sec" data-a="enviada-s" data-id="${q.id}">Hoy la envié</button><button class="btn sec" id="rehacer" data-a="rehacer-s" data-id="${q.id}"${q.carta?'':' hidden'}>Volver a crear</button>`}</div>
+  ${q.carta?'':`<details id="enes"><summary>Leer en español qué dice</summary><div class="pre">${h(cartaC(q,'es'))}</div></details>`}</section>`;
+}
+const liRec=q=>{const z=estadoR(q),c=z.k==='carta';return `<li><div class="grow stack" style="gap:4px"><h3>${h(q.empresa)}</h3><p>${h(REC[q.tipo].t)}</p><p>${tag(z)}</p><p class="small muted">${h(z.q)}</p></div><a class="btn sec" href="#reclamo/${q.id}" aria-label="Ver ${h(q.empresa)}">Ver</a></li>`};
+const ordR=()=>[...db.reclamos].sort((a,b)=>estadoR(a).o-estadoR(b).o);
+function pInfInicio(){const n=pend().length;return n?`<section class="panel"><h2>${n===1?'Hay 1 error para disputar':`Hay ${n} errores para disputar`}</h2><p>Los encontré al comparar tus informes. Todavía no están en una carta.</p><div class="row"><a class="btn" href="#informe">Ver mi lista</a></div></section>`:''}
+function pRecInicio(){const o=ordR().filter(q=>estadoR(q).k!=='fin');return o.length?`<section class="panel"><h2>Reclamos a empresas (${o.length})</h2><ul class="list">${o.map(liRec).join('')}</ul></section>`:''}
+function pReclamos(){
+  return `<div class="head"><h1>Reclamos a empresas</h1><a class="btn" href="#nuevo-reclamo">Escribir a una empresa</a></div>
+  <section class="panel">${db.reclamos.length?`<ul class="list">${ordR().map(liRec).join('')}</ul>`:'<p>Aquí van las cartas a tu banco, tu tarjeta o un cobrador. Las cartas a los burós van en <a href="#errores">Cartas a burós</a>.</p>'}</section>`;
+}
+/* Otros burós. g: grupo. web: página para pedir el informe. Contactos comparados con la lista del CFPB de diciembre de 2026. */
+const OTROS=[
+  {id:'innovis',g:'1',n:'Innovis',q:'Un cuarto buró. Guarda cuentas y pagos, como los tres grandes.',web:'https://www.innovis.com/personal/creditReport',tel:'866-712-0021',dir:'PO Box 530088\nAtlanta, GA 30353-0088'},
+  {id:'lexis',g:'1',n:'LexisNexis Risk Solutions',q:'Guarda direcciones, registros públicos y datos de seguros.',web:'https://consumer.risk.lexisnexis.com/request',tel:'866-897-8126',dir:'Consumer Center\nP.O. Box 105108\nAtlanta, GA 30348-5108'},
+  {id:'sage',g:'1',n:'SageStream',carta:'SageStream, LLC',q:'Informa a bancos de tarjetas, préstamos de carro y compañías de teléfono. Es de LexisNexis.',web:'https://www.sagestreamllc.com/',tel:'866-897-8126',dir:'LexisNexis Risk Solutions Consumer Center\nP.O. Box 105108\nAtlanta, GA 30348-5108'},
+  {id:'nctue',g:'1',n:'NCTUE',carta:'NCTUE Disclosure Report, Exchange Service Center',q:'Guarda cuentas de teléfono, cable, luz y agua, también las que quedaron sin pagar.',web:'https://nctue.com/consumer/',tel:'866-349-5185',disp:'866-343-2821',dir:'P.O. Box 105161\nAtlanta, GA 30348'},
+  {id:'chex',g:'2',n:'ChexSystems',carta:'Chex Systems, Inc., Attn: Consumer Relations',q:'Guarda cuentas de banco cerradas con deuda y cheques sin fondos. Los bancos lo miran cuando abres una cuenta.',web:'https://www.chexsystems.com/request-reports/consumer-disclosure',tel:'800-428-9623',dir:'PO Box 583399\nMinneapolis, MN 55458'},
+  {id:'ews',g:'2',n:'Early Warning Services',carta:'Early Warning, Attn: Consumer Services Department',q:'También guarda datos de cuentas de banco. Es de varios bancos grandes.',web:'https://www.earlywarning.com/',tel:'800-745-1560',dir:'5801 N. Pima Rd\nScottsdale, AZ 85250'},
+  {id:'certegy',g:'2',n:'Certegy',carta:'Certegy Payment Solutions, LLC, Attn: CFDR Request',q:'Revisa cheques y pagos desde tu cuenta de banco para tiendas y otras empresas.',web:'https://www.askcertegy.com/',tel:'800-237-3826',dir:'P.O. Box 908\nGrand Junction, CO 81502'},
+  {id:'clarity',g:'3',n:'Clarity Services',carta:'Clarity Services, Inc., Consumer Support Division',q:'Guarda préstamos rápidos, a plazos y de renta con opción a compra. Es de Experian.',web:'https://www.clarityservices.com/',tel:'866-390-3118',dir:'PO Box 16\nAllen, TX 75013'},
+  {id:'datax',g:'3',n:'DataX',carta:'DataX, Consumer Reporting Division',q:'Guarda préstamos rápidos y de alto interés. Es de Equifax.',web:'https://consumers.dataxltd.com/',tel:'800-295-4790',dir:'P.O. Box 740125\nAtlanta, GA 30374'},
+  {id:'factor',g:'3',n:'FactorTrust',carta:'FactorTrust, Inc., Attn: Consumer Inquiries',q:'Guarda préstamos pequeños y de alto interés. Es de TransUnion.',web:'https://www.transunion.com/client-support/factortrust-consumer-inquiry',tel:'844-773-3321',dir:'P.O. Box 390\nWoodlyn, PA 19094'},
+  {id:'teletrack',g:'3',n:'Teletrack',q:'Guarda préstamos rápidos y de renta con opción a compra. Es de Equifax.',web:'https://consumers.teletrack.com/',tel:'877-309-5226',dir:'P.O. Box 740008\nAtlanta, GA 30374'},
+  {id:'microbilt',g:'3',n:'MicroBilt',carta:'MicroBilt, Attn: Consumer Affairs Department',q:'Guarda pagos de renta, servicios, teléfono y seguro de carro.',web:'https://www.microbilt.com/',tel:'888-222-7621',dir:'P.O. Box 440693\nKennesaw, GA 30160'},
+  {id:'worknumber',g:'4',n:'The Work Number',carta:'Equifax Workforce Solutions, Attn: EDR',q:'Guarda tus empleos e ingresos. Lo miran algunos bancos y empleadores. Es de Equifax.',web:'https://theworknumber.com/',tel:'866-222-5880',dir:'3470 Rider Trail South\nEarth City, MO 63045'}
+];
+const GO={1:['Crédito y pagos','Pide estos primero.'],2:['Cuentas de banco','Pídelos si un banco te negó una cuenta, o para revisar.'],3:['Préstamos rápidos y de alto interés','Pídelos si has usado este tipo de préstamos.'],4:['Empleo e ingresos','Pídelo si un empleo de tu informe está mal.']};
+function pOtros(){
+  const no=inf()?.otros||[];
+  return `<div class="head"><h1>Otros burós</h1><a class="btn sec" href="#errores">Volver a cartas</a></div>
+  <p>Hay más burós que los tres grandes. Tus tres informes no muestran todo lo que ellos guardan.</p>
+  <section class="panel"><h2>Cómo empezar</h2><ol class="steps"><li>Pide tu informe gratis. No pagues por él.</li><li>Cuando llegue, busca errores: cuentas que no son tuyas, deudas ya pagadas o fechas malas.</li><li>Si hay un error, disputa con ese buró. También puedes escribir a la empresa que dio el dato.</li></ol><p class="note">No disputes nada todavía. Primero hay que ver qué dice cada informe.</p></section>
+  ${Object.entries(GO).map(([g,[t,d]])=>`<section class="panel"><h2>${t}</h2><p>${d}</p><ul class="list">${OTROS.filter(o=>o.g===g).map(o=>{const r=db.reclamos.find(x=>x.tipo==='copia'&&x.empresa===(o.carta||o.n)),z=no.find(x=>x.id===o.id);
+    return `<li><div class="grow stack" style="gap:6px"><h3>${o.n}</h3><p>${o.q}</p>${z?`<p class="note">${h(z.nota)}</p>`:''}<p class="small">${LINK(o.web,'Página oficial')}. Teléfono: <a href="tel:+1${o.tel.replace(/-/g,'')}">${o.tel}</a>${o.disp?`. Para disputas: <a href="tel:+1${o.disp.replace(/-/g,'')}">${o.disp}</a>`:''}</p>${r?`<p>${tag(estadoR(r))}</p>`:''}</div>${r?`<a class="btn sec" href="#reclamo/${r.id}" aria-label="Ver mi pedido a ${o.n}">Ver pedido</a>`:o.dir?`<a class="btn sec" href="#nuevo-reclamo/copia/${o.id}" aria-label="Pedir informe por carta a ${o.n}">Pedir por carta</a>`:''}</li>`}).join('')}</ul></section>`).join('')}`;
+}
+const inf=()=>db.yo.informe, cuenta=id=>inf()?.cuentas.find(c=>c.id===id);
+const mesesDe=c=>[...new Set(Object.values(c.buros).flatMap(b=>Object.keys(b.tarde).filter(m=>+b.tarde[m]>0)))].sort();
+const mesTxt=m=>`${MES[+m.slice(5)-1]} de ${m.slice(0,4)}`;
+/* Llena el formulario con lo que ya está en el informe. */
+function llenar(id,mes){
+  const I=inf(),c=cuenta(id),v={};if(!I)return v;
+  if(c){const bs=mes?Object.keys(c.buros).filter(k=>c.buros[k].tarde[mes]):Object.keys(c.buros);
+    Object.assign(v,{empresa:c.carta||c.nombre,ult4:c.ult4,buros:Object.fromEntries(bs.map(k=>[k,{}]))});if(/^\d{4}-\d{2}$/.test(mes||''))v.extra=[String(+mes.slice(5)),mes.slice(0,4)];return v}
+  const q=I.consultas.find(x=>x.id===id);if(q)return{empresa:q.empresa,extra:[q.fecha],buros:Object.fromEntries(q.buros.map(k=>[k,{}]))};
+  const d=I.datos.find(x=>x.id===id);if(d)return{extra:[d.v,d.pide],buros:Object.fromEntries(d.buros.map(k=>[k,{}]))};
+  return v;
+}
+const cobra=c=>!!c.cob||peor(c)[0]==='En cobro', debeDe=c=>c.cob?usd(c.cob.monto):saldoDe(c);
+const pend=()=>lista().filter(x=>x.sec==='hall'&&libresDe(x).length);
+const peor=c=>{const e=Object.values(c.buros).map(b=>b.estado),f=['En cobro','Dada por perdida','Vendida, fue dada por perdida','Transferida, fue dada por perdida','Más de 120 días tarde','Con pago atrasado'].find(x=>e.includes(x));return f?[f,'bad']:c.clase==='tarde'?['Pagos tarde','warn']:[e[0],'ok']};
+const saldoDe=c=>['TU','EX','EQ'].map(k=>c.buros[k]?.saldo).find(Boolean)||'';
+const liCta=c=>{const[t,k]=peor(c),n=inf().hall.filter(x=>x.cta===c.id).length,s=saldoDe(c);return `<li><div class="grow stack" style="gap:4px"><h3>${h(c.nombre)}${c.ult4?' '+h(c.ult4):''}${s?', '+h(s):''}</h3><div class="row" style="gap:8px"><span class="tag ${k}">${h(t)}</span>${n?`<span class="tag warn">${n===1?'1 error encontrado':n+' errores encontrados'}</span>`:''}${c.prog?'<span class="tag">En el programa</span>':''}</div>${c.plan?`<p class="small muted">${h(c.plan)}</p>`:''}</div><a class="btn sec" href="#cuenta/${c.id}" aria-label="Ver ${h(c.nombre)} ${h(c.ult4)}">Ver</a></li>`};
+/* Todo lo que se puede poner en una carta a los burós. k: clave, bs: burós, it: texto para la carta. */
+const sale=x=>{const[a,m]=x.fecha.split('-');return `${MES[+m-1]} de ${+a+2}`};
+function lista(){
+  const I=inf(),o=[];if(!I)return o;
+  for(const x of I.hall)o.push({k:x.id,sec:'hall',cta:x.cta,bs:[x.buro],claro:x.claro,antes:x.antes,t:x.t,sub:x.porque,pruebas:x.pruebas,it:()=>x});
+  for(const c of I.cuentas){
+    if(c.clase==='buena')continue;const emp=(c.carta||c.nombre)+(c.ult4?', account ending in '+c.ult4:c.ini?', account starting with '+c.ini:''),ks=Object.keys(BUROS).filter(k=>c.buros[k]);
+    if(!c.tarde)for(const m of mesesDe(c)){const bs=ks.filter(k=>+c.buros[k].tarde[m]>0&&!I.hall.some(x=>x.cta===c.id&&x.buro===k&&x.cubre.includes(m)));if(!bs.length)continue;
+      o.push({k:'t'+c.id+m.replace('-',''),sec:'tarde',cta:c.id,bs,t:mesTxt(m),sub:bs.map(k=>`${BUROS[k].n}: ${c.buros[k].tarde[m]} días`).join(', '),it:k=>({emp,en:`The report shows this account ${c.buros[k].tarde[m]} days late for ${MON[+m.slice(5)-1]} ${m.slice(0,4)}. I made that payment on time.`,es:`El informe marca ${c.buros[k].tarde[m]} días tarde en ${mesTxt(m)}. Yo hice ese pago a tiempo.`,pe:'Please remove this late mark.',ps:'Pido que quiten esta marca.'})})}
+    if(!c.mia&&!c.prog)o.push({k:'a'+c.id,sec:'ajena',cta:c.id,bs:ks,t:c.nombre+(c.ult4?' '+c.ult4:''),sub:[peor(c)[0],saldoDe(c)].filter(Boolean).join(', '),it:()=>({emp,en:'I did not open this account and I do not recognize it.',es:'Yo no abrí esta cuenta y no la reconozco.',pe:'Please delete it from my file.',ps:'Pido que la borren de mi archivo.'})});
+  }
+  for(const x of I.consultas)if(x.g!=='cuenta')o.push({k:x.id,sec:'cons',g:x.g,bs:x.buros,t:`${x.empresa}, ${fEs(x.fecha)}`,sub:`${x.buros.map(k=>BUROS[k].n).join(' y ')}. Sale sola más o menos en ${sale(x)}${x.nota?'. '+x.nota:''}`,it:()=>({emp:`Inquiry by ${x.empresa}`,en:`My report lists an inquiry from this company dated ${fEn(x.fecha)}. I did not authorize it.`,es:`Mi informe muestra una consulta de esta empresa del ${fEs(x.fecha)}. Yo no la autoricé.`,pe:'Please remove this inquiry.',ps:'Pido que quiten esta consulta.'})});
+  for(const x of I.datos)o.push({k:x.id,sec:'dato',bs:x.buros,t:x.v,sub:`${x.t}. ${x.buros.map(k=>BUROS[k].n).join(' y ')}`,it:()=>({emp:x.t==='Empleo'?'Personal information: employer':'Personal information: address',en:`My report shows "${x.v}". ${x.pide.replace(/ Please.*/,'')}`,es:`Mi informe muestra "${x.v}". ${x.t==='Empleo'?'Nunca trabajé ahí.':'No es mi dirección.'}`,pe:'Please delete it.',ps:'Pido que lo borren.'})});
+  return o;
+}
+const enCartaK=(x,b)=>db.errores.find(e=>e.buros[b]&&e.items?.some(i=>i.h===x.k))||(x.antes&&buscar(x.antes)?.buros[b]?.enviada?buscar(x.antes):null);
+const libresDe=x=>x.bs.filter(b=>!enCartaK(x,b));
+const marcadas=()=>new Set(db.yo.marcas||lista().filter(x=>x.claro).map(x=>x.k));
+function cuentaMarcas(){
+  const M=marcadas(),n={EQ:0,EX:0,TU:0};let t=0;for(const x of lista())if(M.has(x.k)){const l=libresDe(x);if(l.length)t++;l.forEach(b=>n[b]++)}
+  return{t,n};
+}
+function pintarBarra(){
+  const{t,n}=cuentaMarcas(),z=$('#barra-n');if(!z)return;
+  z.textContent=t?`Marcaste ${t}. ${Object.keys(BUROS).filter(k=>n[k]).map(k=>`${BUROS[k].n}: ${n[k]}`).join(', ')}.`:'No has marcado nada nuevo.';
+  $('#barra-aviso').hidden=!Object.values(n).some(x=>x>12);
+  document.querySelectorAll('[data-sec]').forEach(e=>{const M=marcadas(),q=lista().filter(x=>x.sec===e.dataset.sec&&M.has(x.k)&&libresDe(x).length).length;e.textContent=q?`, ${q} ${q===1?'marcado':'marcados'}`:''});
+}
+function pInforme(){
+  const I=inf();if(!I)return `<h1>Mi lista</h1><section class="panel"><p>${h(db.persona.nombre||'Esta persona')} no tiene un informe cargado aquí.</p><p>Puedes empezar eligiendo qué quieres reparar.</p><div class="row"><a class="btn" href="#reparar">Elegir qué reparar</a></div></section>`;
+  const malas=I.cuentas.filter(c=>c.clase!=='buena'),buenas=I.cuentas.filter(c=>c.clase==='buena'),T=lista(),M=marcadas(),S=x=>T.filter(z=>z.sec===x);
+  const fila=x=>{const l=libresDe(x),e=x.bs.map(b=>enCartaK(x,b)).find(Boolean);
+    return !l.length?`<p><span class="tag ok">En tu carta</span> ${h(x.t)}. <a href="#caso/${e.id}">Ver carta</a></p>`:`<label class="check"><input type="checkbox" name="m" value="${x.k}"${M.has(x.k)?' checked':''}><span><b>${x.sec==='hall'?BUROS[x.bs[0]].n+': ':''}${h(x.t)}</b><br><span class="small">${h(x.sub)}</span>${x.sec==='hall'&&!x.claro?'<br><span class="tag warn">Márcalo solo si es verdad para ti</span>':''}</span></label>`};
+  const sec=(id,t,txt,cuerpo,ab)=>`<details class="panel" id="s-${id}"${ab?' open':''}><summary><b>${t}</b><span class="muted" data-sec="${id}"></span></summary><div class="stack" style="margin-top:12px"><p>${txt}</p>${cuerpo}</div></details>`;
+  const cons=g=>S('cons').filter(x=>x.g===g).map(fila).join(''),yaC=I.consultas.filter(x=>x.g==='cuenta');
+  const emp=(t,b,u,q)=>`<li><div class="grow"><h3>${t}</h3><p class="small muted">${b}</p></div><a class="btn sec" href="#nuevo-reclamo/${u}" aria-label="Hacer carta: ${t}, ${b}">Hacer carta</a></li>`;
+  const nom=c=>h(c.nombre+(c.ult4?' '+c.ult4:''));
+  return `<div class="head"><h1>Mi lista para disputar</h1><div class="row"><button class="btn sec" data-a="imp-lista">Imprimir lista</button><a class="btn sec" href="#reparar">Agregar algo a mano</a></div></div>
+  <ol class="steps"><li>Abre cada parte y marca lo que esté mal. Se guarda solo.</li><li>Abajo, toca "Crear cartas".</li><li>Sale una carta para cada buró, con todo lo que marcaste.</li></ol>
+  <p class="muted">Informe del ${fEs(I.fecha)}: ${I.cuentas.length} cuentas, ${malas.length} con algo negativo, y ${I.consultas.length} consultas.</p>
+  <form id="f-lista" class="stack" novalidate>
+  ${sec('hall',`1. Errores que encontré (${S('hall').length})`,'Los más claros ya están marcados.',S('hall').map(fila).join(''),true)}
+  ${sec('cons',`2. Consultas o inquiries (${I.consultas.length})`,'Marca solo las que <b>no autorizaste</b>. Si tú pediste la tarjeta o el préstamo, la consulta es correcta y sale sola a los 2 años.',`<h3>¿Las autorizaste?</h3>${cons('pregunta')}<h3 class="sub">Del día que compraste el carro</h3><p class="small">El vendedor suele mandar tu solicitud a varios bancos. Salen solas muy pronto.</p>${cons('carro')}<h3 class="sub">Abriste una cuenta con ellas</h3><p class="small">No se disputan, porque la cuenta es tuya.</p><ul>${yaC.map(x=>`<li>${h(x.empresa)}, ${fEs(x.fecha)} (${x.buros.map(k=>BUROS[k].n).join(' y ')})${x.nota?'. '+h(x.nota):''}</li>`).join('')}</ul>`)}
+  ${sec('tarde',`3. Pagos tarde (${S('tarde').length} meses)`,'Marca solo los meses que <b>pagaste a tiempo</b>. Busca la prueba en tu banco.',malas.filter(c=>mesesDe(c).length).map(c=>`<div class="stack sub"><div class="head"><h3>${nom(c)}</h3><a href="#cuenta/${c.id}">Ver cuenta</a></div>${c.tarde?'<p class="small">Me dijiste que no pagaste a tiempo. No está para marcar.</p>':`<div class="two">${S('tarde').filter(x=>x.cta===c.id).map(fila).join('')||'<p class="small">Está en la parte 1.</p>'}</div>`}</div>`).join(''))}
+  ${sec('ajena',`4. Cuentas negativas (${malas.length})`,'Marca solo las que <b>no son tuyas</b>. Toca "Ver" para mirar lo que dice cada buró.',S('ajena').map(fila).join('')+`<h3 class="sub">Todas, una por una</h3><ul class="list">${malas.map(liCta).join('')}</ul>`)}
+  ${sec('dato',`5. Direcciones y empleos (${S('dato').length})`,'Marca los que <b>nunca fueron tuyos</b>. Una dirección vieja tuya es correcta. Esto no cambia tu puntaje.',S('dato').map(fila).join(''))}
+  <section class="panel barra"><p><b id="barra-n"></b></p><p id="barra-aviso" class="note warn" hidden>Son muchos puntos para una sola carta. Empieza por los más claros. El buró puede rechazar una carta que parezca de relleno.</p><div class="err" role="alert"></div><div class="pie"><label class="check"><input type="checkbox" name="cierto"><span>Todo es verdad.</span></label><button class="btn" type="submit">Crear cartas</button></div></section></form>
+  <details class="panel"><summary><b>6. Cartas para empresas</b></summary><div class="stack" style="margin-top:12px"><p>Para lo que es correcto, la carta va a la empresa. El formulario sale lleno.</p>
+    <h3>Pedir que te perdonen un atraso</h3><ul class="list">${malas.filter(c=>c.clase==='tarde'&&mesesDe(c).length).map(c=>emp(nom(c),mesesDe(c).map(mesTxt).join(', '),'bondad/'+c.id)).join('')}</ul>
+    <h3 class="sub">Pedir cuentas claras a un cobrador</h3><ul class="list">${malas.filter(c=>!c.prog&&cobra(c)).map(c=>c.cob?emp(nom(c)+', ahora de '+h(c.cob.n),`${debeDe(c)}. Respóndeles antes del ${fEs(c.cob.hasta)}`,'validar/'+c.id):emp(nom(c),'Saldo '+saldoDe(c),'cuentas/'+c.id)).join('')}</ul>
+    <h3 class="sub">Ofrecer un acuerdo</h3><ul class="list">${malas.filter(c=>!c.prog&&c.clase==='negativa'&&debeDe(c)&&debeDe(c)!=='$0').map(c=>emp(nom(c),'Saldo '+debeDe(c),'acuerdo/'+c.id)).join('')}</ul>
+    <h3 class="sub">Están en el programa</h3><ul>${malas.filter(c=>c.prog).map(c=>`<li>${nom(c)}: ${h(c.prog)}</li>`).join('')}</ul></div></details>
+  <section class="panel"><h2>Hay más burós</h2><p>Innovis, ChexSystems, LexisNexis y otros también guardan datos tuyos.</p><div class="row"><a class="btn sec" href="#otros">Ver otros burós</a></div></section>
+  <details class="panel"><summary><b>7. Cuentas buenas (${buenas.length})</b></summary><p style="margin-top:12px">Estas te ayudan. No las disputes si son tuyas.</p><ul class="list" style="margin-top:12px">${buenas.map(liCta).join('')}</ul></details>`;
+}
+function textoLista(){
+  const I=inf(),M=marcadas(),T=lista(),L=['MI LISTA PARA DISPUTAR',nomP(db.yo),'Informe del '+fEs(I.fecha),''],f=x=>`[${!libresDe(x).length?'en carta':M.has(x.k)?'X':' '}] ${x.sec==='hall'?BUROS[x.bs[0]].n+': ':''}${x.t}. ${x.sub}`;
+  const G=(t,a)=>L.push(t.toUpperCase(),...a,'');
+  G('1. Errores encontrados',T.filter(x=>x.sec==='hall').map(f));G('2. Consultas (marca las que no autorizaste)',T.filter(x=>x.sec==='cons').map(f));
+  G('Consultas de cuentas que abriste',I.consultas.filter(x=>x.g==='cuenta').map(x=>`- ${x.empresa}, ${fEs(x.fecha)}`));
+  L.push('3. PAGOS TARDE (MARCA LOS QUE PAGASTE A TIEMPO)');for(const c of I.cuentas){const m=T.filter(x=>x.sec==='tarde'&&x.cta===c.id);if(m.length)L.push(c.nombre+' '+c.ult4,...m.map(f))}L.push('');
+  G('4. Cuentas negativas',I.cuentas.filter(c=>c.clase==='negativa').map(c=>`- ${c.nombre} ${c.ult4}: ${peor(c)[0]}, ${saldoDe(c)||'sin saldo'}. ${c.plan}`));G('5. Direcciones y empleos (marca los que no son tuyos)',T.filter(x=>x.sec==='dato').map(f));
+  return L.join('\n');
+}
+function pCuenta(id){
+  const c=cuenta(id);if(!c)return noHay();const I=inf(),ks=Object.keys(BUROS).filter(k=>c.buros[k]),hs=I.hall.filter(x=>x.cta===id),ms=mesesDe(c),co=c.clase==='negativa',F=(t,f)=>ks.some(k=>f(c.buros[k]))?`<tr><th scope="row">${t}</th>${ks.map(k=>`<td>${h(f(c.buros[k])||'No dice')}</td>`).join('')}</tr>`:'',D=x=>x?fEs(x):'';
+  const cod=v=>v==='CO'?'dada por perdida':v==='C'?'en cobro':v+' días';
+  const L=(t,b,u)=>`<li><div class="grow"><h3>${t}</h3><p class="small muted">${b}</p></div><a class="btn sec" href="#${u}/${id}" aria-label="Empezar: ${t}">Empezar</a></li>`;
+  return `<div class="head"><div class="stack grow" style="gap:4px"><h1>${h(c.nombre)} ${h(c.ult4)}</h1><p class="muted">${c.abierta?'Abierta el '+fEs(c.abierta):''}${c.orig?'. Deuda original: '+h(c.orig):''}${!c.ult4&&c.ini?'. Empieza con '+h(c.ini):''}</p></div><a class="btn sec" href="#informe">Volver a mi lista</a></div>
+  ${c.prog?`<p class="note">${h(c.prog)}</p>`:''}${c.plan?`<section class="panel"><h2>Qué te conviene</h2><p>${h(c.plan)}</p></section>`:''}
+  ${hs.length?`<section class="panel"><h2>Errores encontrados</h2><ul class="list">${hs.map(x=>`<li><div class="grow stack" style="gap:4px"><h3>${BUROS[x.buro].n}: ${h(x.t)}</h3><p>${h(x.porque)}</p></div></li>`).join('')}</ul><div class="row"><a class="btn" href="#informe">Ir a mi lista</a></div></section>`:''}
+  <section class="panel"><h2>Qué dice cada informe</h2><div class="scroll" tabindex="0" role="region" aria-label="Comparación de informes"><table><thead><tr><th scope="col">Dato</th>${ks.map(k=>`<th scope="col">${BUROS[k].n}</th>`).join('')}</tr></thead><tbody>${F('Estado',b=>b.estado)}${F('Saldo',b=>b.saldo)}${F('Atrasado',b=>b.venc)}${F('Último pago',b=>D(b.ult))}${F('Cerrada',b=>D(b.cerr))}${F('Sale del informe',b=>b.sale)}${F('Página',b=>b.pag?String(b.pag):'')}</tbody></table></div></section>
+  ${ms.length?`<section class="panel"><h2>Meses marcados tarde</h2><p>${c.tarde?'Me dijiste que no pagaste a tiempo. Disputa un mes solo si estás segura de que lo pagaste a tiempo.':'¿Pagaste a tiempo alguno? Tócalo y se llena la carta.'}</p>${ks.map(k=>{const t=Object.entries(c.buros[k].tarde).sort();return `<div class="stack" style="gap:8px"><h3>${BUROS[k].n}</h3>${t.length?`<div class="chips">${t.map(([m,v])=>+v>0?`<a class="chip" href="#nuevo/tarde/${id}/${m}">${mesTxt(m)}: ${cod(v)}</a>`:'').join('')}</div>`:'<p class="muted">No marca atrasos.</p>'}</div>`}).join('')}</section>`:''}
+  <section class="panel"><h2>Escribir una carta sobre esta cuenta</h2><p class="muted">El formulario ya sale lleno. Tú confirmas que es verdad.</p><ul class="list">${c.mia||c.prog?'':L('No es mía','Pide a los burós que la borren.','nuevo/ajena')}${L('El saldo está mal','Escribe el saldo correcto.','nuevo/saldo')}${co?L('Ya la pagué','Pide que pongan saldo cero.','nuevo/pagada'):''}${ms.length?L('Sí pagué tarde','Pide a la empresa que te perdone la marca.','nuevo-reclamo/bondad'):''}${co&&!c.prog?L('Es mía y quiero un acuerdo','Ofrece una cantidad por escrito.','nuevo-reclamo/acuerdo'):''}${cobra(c)&&!c.prog?L('Quiero que aclaren el saldo','Pide las cuentas detalladas al cobrador.','nuevo-reclamo/cuentas'):''}${(c.cob||peor(c)[0]==='En cobro'&&!c.mia)&&!c.prog?L('Quiero pruebas de la deuda','Pídelas al cobrador.','nuevo-reclamo/validar'):''}</ul></section>`;
+}
+const PRU=['Copy of my identification','Proof of my current address'];
+function crearCartas(f){
+  const m=$('.barra .err',f),M=marcadas(),T=lista().filter(x=>M.has(x.k)&&libresDe(x).length);
+  if(!T.length)return errorEn(f,null,'Marca al menos una cosa de la lista.',m);
+  const mala=T.find(x=>x.sec==='ajena'&&T.some(z=>z.sec!=='ajena'&&z.cta===x.cta));
+  if(mala)return errorEn(f,null,`Marcaste que ${mala.t} no es tuya y también otra cosa de esa cuenta. Deja solo una.`,m);
+  if(!f.elements.cierto.checked)return errorEn(f,f.elements.cierto,'Confirma que todo lo que marcaste es verdad.',m);
+  let n=0;
+  for(const k in BUROS){
+    const xs=T.filter(x=>libresDe(x).includes(k));if(!xs.length)continue;n++;
+    // las cartas sueltas de antes, sin enviar ni editar, quedan dentro de esta
+    for(const x of xs){const v=x.antes?buscar(x.antes):null,b=v?.buros[k];if(b&&!b.enviada&&!b.carta&&!b.notas&&Object.keys(v.buros).length===1)db.errores=db.errores.filter(z=>z!==v)}
+    let e=db.errores.find(z=>z.tipo==='varios'&&z.buros[k]&&!z.buros[k].enviada&&!z.buros[k].carta);
+    if(!e){e={id:nuevoId(),empresa:'',ult4:'',tipo:'varios',extra:[],ingles:'',pruebas:'',mod:0,items:[],buros:{[k]:limpiarBuro()}};db.errores.push(e)}
+    e.items.push(...xs.map(x=>limpiarItem({...x.it(k),h:x.k})));e.mod=Date.now();
+    e.pruebas=[...new Set([...lineas(e.pruebas).filter(z=>!PRU.includes(z)),...xs.flatMap(x=>x.pruebas||[]),...(xs.some(x=>!x.pruebas)?[`Pages of my ${BUROS[k].n} report with these items marked`]:[]),...PRU])].join('\n').slice(0,4000);
+  }
+  listo(n===1?'Carta creada':n+' cartas creadas');ir('#errores');
+}
+function pReparar(){
+  const g=(t,o)=>`<section class="panel"><h2>${t}</h2><ul class="list">${o.map(([a,b,u])=>`<li><div class="grow"><h3>${a}</h3><p class="small muted">${b}</p></div><a class="btn sec" href="#${u}" aria-label="Empezar: ${a}">Empezar</a></li>`).join('')}</ul></section>`;
+  return `<h1>¿Qué quieres reparar?</h1>
+  <p class="note">Lo que está mal se puede corregir o borrar. Lo negativo que es correcto puede quedarse unos 7 años. En ese caso solo puedes pedir un favor o un acuerdo.</p>
+  ${g('Pagos atrasados',[['Pagué a tiempo','Disputa con los burós.','nuevo/tarde'],['El atraso sale después de cerrar la cuenta','Disputa con los burós.','nuevo/cierre'],['Sí pagué tarde','Pide a la empresa que te perdone la marca.','nuevo-reclamo/bondad']])}
+  ${g('Tarjetas y cuentas negativas',[['No es mía','Disputa con los burós.','nuevo/ajena'],['El saldo está mal','Disputa con los burós.','nuevo/saldo'],['Ya la pagué','Disputa con los burós.','nuevo/pagada'],['Una fecha está mal','Disputa con los burós.','nuevo/fechas'],['Tiene más de 7 años y medio','Pide que la borren.','nuevo/vieja'],['Los informes dicen cosas distintas','Pide que la verifiquen.','nuevo/distinto'],['Es mía y está bien','Ofrece un acuerdo a la empresa.','nuevo-reclamo/acuerdo']])}
+  ${g('Cobradores',[['Dudo de la deuda o de la cantidad','Pide pruebas al cobrador.','nuevo-reclamo/validar'],['La misma deuda sale dos veces','Disputa con los burós.','nuevo/doble'],['La deuda es mía','Ofrece un acuerdo por escrito.','nuevo-reclamo/acuerdo']])}
+  ${g('Transacciones',[['Cobro malo en tarjeta de crédito','Reclama al banco de la tarjeta.','nuevo-reclamo/tarjeta'],['Cobro malo en débito o cuenta de banco','Reclama a tu banco.','nuevo-reclamo/debito']])}
+  ${g('Otros datos',[['Consulta que no autoricé','Disputa con los burós.','nuevo/consulta'],['Nombre, dirección o empleo mal','Disputa con los burós.','nuevo/personal'],['El buró dijo que no','Escribe a la empresa que reportó el dato.','nuevo-reclamo/directa']])}
+  <section class="panel"><h2>Lo que más ayuda desde hoy</h2><ol class="steps"><li>Paga a tiempo todas las cuentas abiertas.</li><li>Pon al día primero las cuentas atrasadas que todavía no son pérdida.</li><li>Baja el saldo de las tarjetas. Mejor si usas menos del 30% del límite.</li><li>Pide crédito nuevo solo si lo necesitas.</li></ol></section>`;
+}
+function pFormR(id,tipo,de,mes){
+  const q=id?buscarR(id):{...limpiarRec({tipo:Object.hasOwn(REC,tipo||'')?tipo:'tarjeta'},''),tipo:Object.hasOwn(REC,tipo||'')?tipo:''};
+  if(!q)return noHay();
+  if(!id&&tipo==='copia'){const o=OTROS.find(x=>x.id===de);if(o)Object.assign(q,{empresa:o.carta||o.n,dir:o.dir,pruebas:'Copy of my identification\nProof of my current address'})}
+  if(!id&&de){const c=cuenta(de);if(c){const ms=mesesDe(c),m=ms.includes(mes)?mes:ms[0]||'',ot=ms.filter(x=>x!==m);Object.assign(q,{empresa:c.carta||c.nombre,ult4:c.ult4,dir:c.dir,mes:m,ingles:tipo==='bondad'&&ot.length&&ot.length<=6?`The same happened in ${ot.map(x=>MON[+x.slice(5)-1]+' '+x.slice(0,4)).join(', ')}. I ask the same for ${ot.length===1?'that month':'those months'}.`:tipo==='cuentas'?c.en:''});if(c.cob&&['validar','cuentas','acuerdo'].includes(tipo))Object.assign(q,{empresa:c.cob.n,dir:c.cob.dir,ingles:tipo==='acuerdo'?'':c.cob.en,...(tipo==='validar'?{fecha:c.cob.fecha,monto:c.cob.monto,motivo:'vmonto'}:{})})}}
+  if(q.enviada)return `<h1>${h(q.empresa)}</h1><p class="note">Ya enviaste esta carta. No se puede cambiar.</p><div class="row"><a class="btn" href="#reclamo/${q.id}">Volver al reclamo</a></div>`;
+  return `<h1>${id?'Corregir reclamo':'Escribir a una empresa'}</h1><form class="panel" id="f-rec" data-id="${id||''}" novalidate>
+  <div class="field"><label for="rtipo">¿Qué pasó?</label><select id="rtipo" name="tipo"><option value="">Elige una opción</option>${Object.entries(REC).map(([k,t])=>`<option value="${k}"${q.tipo===k?' selected':''}>${t.t}</option>`).join('')}</select></div>
+  <div class="two"><div class="field"><label for="rempresa">Nombre de la empresa</label><input id="rempresa" name="empresa" maxlength="160" value="${h(q.empresa)}"></div>
+  <div class="field"><label for="rult4">Últimos 4 números de la cuenta <span class="hint">Nunca el número completo</span></label><input id="rult4" name="ult4" inputmode="numeric" maxlength="4" autocomplete="off" value="${h(q.ult4)}"></div></div>
+  <div class="stack" id="rcampos">${camposR(q)}</div>
+  <div class="field"><label for="rdir">Dirección de la empresa <span class="hint">Búscala en su carta, en tu estado de cuenta o en su página oficial.</span></label><textarea id="rdir" name="dir" rows="3" maxlength="400">${h(q.dir)}</textarea></div>
+  <div class="field"><label for="ringles">Más explicación, en inglés <span class="hint">Opcional. Sale en la carta tal como la escribas.</span></label><textarea id="ringles" name="ingles" rows="3" maxlength="2000" lang="en">${h(q.ingles)}</textarea></div>
+  <div class="field"><label for="rpruebas">Pruebas que vas a incluir, en inglés <span class="hint">Opcional. Una por línea.</span></label><textarea id="rpruebas" name="pruebas" rows="2" maxlength="1000" lang="en">${h(q.pruebas)}</textarea></div>
+  <label class="check"><input type="checkbox" name="cierto" id="rcierto"${id?' checked':''}><span>Confirmo que lo que escribí es verdad.</span></label>
+  <div id="msg" class="err" role="alert"></div><div class="row"><button class="btn" type="submit">Guardar reclamo</button><a class="btn sec" href="#${id?'reclamo/'+id:'reclamos'}">Cancelar</a></div></form>`;
+}
+function camposR(q){
+  const T=REC[q.tipo];if(!T)return'';const o=[];
+  if(T.mot)o.push(`<div class="field"><label for="rmotivo">${q.tipo==='bondad'?'¿Por qué pagaste tarde?':'¿Cuál es el problema?'}</label><select id="rmotivo" name="motivo"><option value="">Elige</option>${T.mot.map(k=>`<option value="${k}"${q.motivo===k?' selected':''}>${MOT[k][0]}</option>`).join('')}</select></div>`);
+  if(T.x)o.push(`<div class="field"><label for="rmes">Mes del atraso</label><select id="rmes" name="mes"><option value="">Elige</option>${MES.map((m,i)=>`<option value="${p2(i+1)}"${q.mes.slice(5)===p2(i+1)?' selected':''}>${m}</option>`).join('')}</select></div><div class="field"><label for="ranio">Año del atraso</label><input id="ranio" name="anio" type="number" min="1980" max="${hoy().slice(0,4)}" value="${q.mes.slice(0,4)}"></div>`);
+  if(T.m)o.push(`<div class="field"><label for="rmonto">${T.m} <span class="hint">En dólares${T.mr?'':'. Opcional'}</span></label><input id="rmonto" name="monto" type="number" min="0" step="0.01" inputmode="decimal" value="${h(q.monto)}"></div>`);
+  if(T.f2)o.push(`<div class="field"><label for="rfecha2">${T.f2}</label><input id="rfecha2" name="fecha2" type="date" max="${hoy()}" value="${q.fecha2}"></div>`);
+  if(T.f)o.push(`<div class="field"><label for="rfecha">${T.f}</label><input id="rfecha" name="fecha" type="date" max="${hoy()}" value="${q.fecha}"></div>`);
+  return `<div class="note"><h3>Antes de escribir</h3><ul>${T.ay.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="two">${o.join('')}</div>`;
+}
+function pReclamo(id){
+  const q=buscarR(id);if(!q)return noHay();const z=estadoR(q),T=REC[q.tipo],mal=q.resultado==='no'||z.k==='tarde';
+  return `<div class="head"><div class="stack grow" style="gap:4px"><h1>${h(q.empresa)}</h1><p class="muted">${T.t}${q.ult4?`, cuenta que termina en ${h(q.ult4)}`:''}</p><p>${tag(z)}</p></div><div class="row">${q.enviada?'':`<a class="btn sec" href="#editar-reclamo/${q.id}">Corregir</a>`}<button class="btn del" data-a="borrar-r" data-id="${q.id}">Borrar</button></div></div>
+  <p>${h(z.q)}</p>
+  ${mal?`<div class="note warn stack"><h3>Qué puedes hacer</h3><ol class="steps">${q.tipo==='bondad'?'<li>Era un favor. Puedes volver a pedirlo en unos meses, si sigues pagando a tiempo.</li>':q.tipo==='acuerdo'?'<li>Puedes ofrecer otra cantidad, o un plan de pagos.</li><li>Un consejero de crédito sin fines de lucro puede ayudarte.</li>':`<li>Lee la razón que te dieron y busca más pruebas.</li><li>Puedes poner una queja en la ${LINK('https://www.consumerfinance.gov/complaint/','oficina federal del consumidor (CFPB)')}.</li><li>Si es mucho dinero, consulta con un abogado.</li>`}</ol></div>`:''}
+  <section class="panel"><h2>Consejos</h2><ul style="margin:0">${T.ay.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn${q.enviada?' sec':''}" href="#carta-reclamo/${q.id}">Ver carta</a></div></section>
+  <form class="panel" id="f-seg" data-id="${q.id}" novalidate><h2>Seguimiento</h2><div class="two">
+  <div class="field"><label for="genv">Día que la envié</label><input id="genv" name="enviada" type="date" max="${hoy()}" value="${q.enviada}"></div>
+  <div class="field"><label for="gguia">Número de correo certificado</label><input id="gguia" name="guia" maxlength="60" autocomplete="off" value="${h(q.guia)}"></div>
+  <div class="field"><label for="grec">Día que la recibieron</label><input id="grec" name="recibida" type="date" max="${hoy()}" value="${q.recibida}"></div>
+  <div class="field"><label for="gres">Resultado</label><select id="gres" name="resultado"><option value="">Todavía no responden</option>${Object.entries(RR).map(([k,t])=>`<option value="${k}"${q.resultado===k?' selected':''}>${t[0]}</option>`).join('')}</select></div>
+  <div class="field"><label for="gresp">Día que respondieron</label><input id="gresp" name="respuesta" type="date" max="${hoy()}" value="${q.respuesta}"></div></div>
+  <div class="field"><label for="gnot">Notas</label><textarea id="gnot" name="notas" rows="2" maxlength="4000">${h(q.notas)}</textarea></div>
+  <div class="err" role="alert"></div><div class="row"><button class="btn" type="submit">Guardar seguimiento</button></div></form>`;
+}
+function pInicio(){
+  const casos=db.errores.flatMap(e=>Object.keys(e.buros).map(k=>({e,k,s:estado(e.buros[k])})));
+  const ab=casos.filter(c=>c.s.k!=='fin').sort((a,b)=>a.s.o-b.s.o||(limite(a.e.buros[a.k])||'9').localeCompare(limite(b.e.buros[b.k])||'9')), fin=casos.filter(c=>c.s.k==='fin');
+  if(!db.errores.length&&!db.reclamos.length&&!inf())return `<h1>Arregla los errores de tu informe</h1>
+  <section class="panel"><h2>Empieza así</h2><ol class="steps">
+  <li>Pide tus informes gratis en ${LINK('https://www.annualcreditreport.com/','AnnualCreditReport.com')}.</li>
+  <li>Escribe tu nombre y dirección en <a href="#datos">Mis datos</a>. Van en la carta.</li>
+  <li>Busca errores en el informe y anótalos aquí.</li>
+  <li>Imprime la carta, envíala y anota las fechas.</li></ol>
+  <div class="row"><a class="btn" href="#reparar">Ver qué puedo reparar</a><a class="btn sec" href="#datos">Abrir una copia que ya tengo</a></div></section>
+  <p class="note">Esto sirve para errores de verdad. Lo negativo que es correcto no se puede borrar con una carta.</p>${pRecInicio()}${pServInicio()}${pFamilia()}`;
+  const li=c=>`<li><div class="grow stack" style="gap:4px"><h3>${h(nombreDe(c.e))} en ${BUROS[c.k].n}</h3><p>${tag(c.s)}</p><p class="small muted">${h(c.s.q)}</p></div><a class="btn sec" href="#${c.s.k==='carta'?'carta':'caso'}/${c.e.id}/${c.k}" aria-label="${c.s.k==='carta'?'Ver carta':'Ver caso'}: ${h(nombreDe(c.e))}, ${BUROS[c.k].n}">${c.s.k==='carta'?'Ver carta':'Ver caso'}</a></li>`;
+  const viejo=!db.copia||dias(db.copia,hoy())>=14;
+  return `<div class="head"><h1>Qué hacer ahora</h1><a class="btn" href="#${inf()?'informe':'reparar'}">${inf()?'Mi lista':'Reparar algo'}</a></div>
+  ${viejo?`<p class="note warn">${db.copia?`Tu última copia es del ${fEs(db.copia)}.`:'Todavía no tienes una copia de tus datos.'} <a href="#datos">Bajar una copia</a></p>`:''}
+  ${pInfInicio()}<section class="panel"><h2>Abiertos (${ab.length})</h2>${ab.length?`<ul class="list">${ab.map(li).join('')}</ul>`:'<p>No tienes nada pendiente.</p>'}</section>
+  ${fin.length?`<section class="panel"><h2>Terminados (${fin.length})</h2><ul class="list">${fin.map(li).join('')}</ul></section>`:''}${pRecInicio()}${pServInicio()}${pFamilia()}`;
+}
+function pErrores(){
+  return `<div class="head"><h1>Cartas a los burós</h1><a class="btn sec" href="#otros">Otros burós</a><a class="btn" href="#nuevo">Anotar un error</a></div>
+  <section class="panel">${db.errores.length?`<ul class="list">${db.errores.map(e=>`<li><div class="grow stack" style="gap:4px"><h2>${h(nombreDe(e))}</h2><p>${h(TIPOS[e.tipo].t)}${e.ult4?`, cuenta que termina en ${h(e.ult4)}`:''}</p><div class="row" style="gap:8px">${Object.keys(e.buros).map(k=>`<span class="tag ${estado(e.buros[k]).c}">${BUROS[k].n}: ${h(estado(e.buros[k]).t)}</span>`).join('')}</div></div><div class="row">${e.tipo==='varios'?`<a class="btn" href="#carta/${e.id}/${Object.keys(e.buros)[0]}" aria-label="Ver carta para ${BUROS[Object.keys(e.buros)[0]].n}">Ver carta</a>`:''}<a class="btn sec" href="#caso/${e.id}" aria-label="Abrir ${h(nombreDe(e))}">Abrir</a></div></li>`).join('')}</ul>`:'<p>Todavía no hay errores. Ten tu informe a la mano y anota el primero.</p>'}</section>`;
+}
+function campoExtra(tipo,x){
+  const T=TIPOS[tipo];if(!T||!T.x)return'';
+  if(T.x==='dinero')return `<div class="field"><label for="x0">${T.xl}</label><input id="x0" name="x0" type="number" min="0" step="0.01" inputmode="decimal" value="${h(x[0])}"></div>`;
+  if(T.x==='fecha')return `<div class="field"><label for="x0">${T.xl}</label><input id="x0" name="x0" type="date" max="${hoy()}" value="${h(x[0])}"></div>`;
+  if(T.x==='mes')return `<fieldset><legend>${T.xl}</legend><div class="two"><div class="field"><label for="x0">Mes</label><select id="x0" name="x0"><option value="">Elige</option>${MES.map((m,i)=>`<option value="${i+1}"${+x[0]===i+1?' selected':''}>${m}</option>`).join('')}</select></div><div class="field"><label for="x1">Año</label><input id="x1" name="x1" type="number" min="1980" max="${hoy().slice(0,4)}" value="${h(x[1])}"></div></div></fieldset>`;
+  return `<fieldset><legend>${T.xl}</legend><div class="two"><div class="field"><label for="x0">El informe dice</label><input id="x0" name="x0" maxlength="200" value="${h(x[0])}"></div><div class="field"><label for="x1">Debe decir</label><input id="x1" name="x1" maxlength="200" value="${h(x[1])}"></div></div></fieldset>`;
+}
+function pForm(id,tipo,de,mes){
+  const e=id?buscar(id):{empresa:'',ult4:'',tipo:Object.hasOwn(TIPOS,tipo||'')?tipo:'',extra:[],ingles:'',pruebas:'',buros:{}};
+  if(!e||e.tipo==='varios')return noHay();
+  if(!id&&de)Object.assign(e,llenar(de,mes));
+  return `<h1>${id?'Corregir este error':'Anotar un error'}</h1>
+  <form class="panel" id="f-error" data-id="${id||''}" novalidate>
+  <div class="field"><label for="tipo">¿Qué está mal?</label><select id="tipo" name="tipo"><option value="">Elige una opción</option>${Object.entries(TIPOS).filter(([,t])=>!t.oculto).map(([k,t])=>`<option value="${k}"${e.tipo===k?' selected':''}>${t.t}</option>`).join('')}</select></div>
+  <div id="extra">${campoExtra(e.tipo,e.extra)}</div>
+  <div class="two"><div class="field"><label for="empresa">Empresa <span class="hint" id="h-emp">Como sale en el informe</span></label><input id="empresa" name="empresa" maxlength="160" value="${h(e.empresa)}"></div>
+  <div class="field" id="c-ult4"><label for="ult4">Últimos 4 números de la cuenta <span class="hint">Nunca el número completo</span></label><input id="ult4" name="ult4" inputmode="numeric" maxlength="4" autocomplete="off" value="${h(e.ult4)}"></div></div>
+  <fieldset id="buros"><legend>¿En qué informes sale el error?</legend>${Object.entries(BUROS).map(([k,b])=>{const pr=e.buros[k]&&(e.buros[k].enviada||e.buros[k].resultado);return `<label class="check"><input type="checkbox" name="buro" value="${k}"${e.buros[k]?' checked':''}${pr?' disabled':''}><span>${b.n}${pr?' <span class="hint">(ya enviaste esta carta)</span>':''}</span></label>`}).join('')}</fieldset>
+  <div class="field"><label for="ingles">Más explicación, en inglés <span class="hint" id="h-ing">Opcional. Sale en la carta tal como la escribas.</span></label><textarea id="ingles" name="ingles" rows="3" maxlength="2000" lang="en">${h(e.ingles)}</textarea></div>
+  <div class="field"><label for="pruebas">Pruebas que vas a incluir, en inglés <span class="hint">Opcional. Una por línea. Ejemplos: Bank statement (estado de cuenta), Payment receipt (recibo de pago).</span></label><textarea id="pruebas" name="pruebas" rows="3" maxlength="1000" lang="en">${h(e.pruebas)}</textarea></div>
+  <label class="check"><input type="checkbox" name="cierto" id="cierto"${id?' checked':''}><span>Confirmo que esto es un error de verdad.</span></label>
+  <div id="msg" class="err" role="alert"></div>
+  <div class="row"><button class="btn" type="submit">Guardar error</button><a class="btn sec" href="#${id?'caso/'+id:'errores'}">Cancelar</a></div></form>`;
+}
+const noHay=()=>`<h1>No encontré ese caso</h1><p>Puede que lo hayas borrado. <a href="#errores">Ver mis errores</a></p>`;
+function pCaso(id){
+  const e=buscar(id);if(!e)return noHay();const T=TIPOS[e.tipo];
+  return `<div class="head"><div class="stack grow" style="gap:4px"><h1>${h(nombreDe(e))}</h1><p class="muted">${h(T.t)}${e.ult4?`, cuenta que termina en ${h(e.ult4)}`:''}</p></div><div class="row">${e.tipo==='varios'?'':`<a class="btn sec" href="#editar/${e.id}">Corregir</a>`}<button class="btn del" data-a="borrar" data-id="${e.id}">Borrar</button></div></div>
+  ${e.tipo==='ajena'?`<p class="note warn">Si alguien usó tu identidad, repórtalo primero en ${LINK('https://www.identitytheft.gov/','IdentityTheft.gov')}. Es gratis.</p>`:''}
+  ${e.tipo==='varios'?`<section class="panel"><h2>Qué dice esta carta</h2><ol class="steps">${e.items.map(x=>`<li><b>${h(x.emp)}.</b> ${h(x.es)} ${h(x.ps)}${e.items.length>1&&!Object.values(e.buros).some(b=>b.enviada||b.carta)?` <button class="btn del" data-a="quitar-i" data-id="${e.id}" data-h="${x.h}" aria-label="Quitar de la carta: ${h(x.emp)}">Quitar</button>`:''}</li>`).join('')}</ol></section>`:''}
+  ${Object.keys(e.buros).map(k=>pBuro(e,k)).join('')}`;
+}
+function pBuro(e,k){
+  const b=e.buros[k],s=estado(b),i=n=>n+'-'+k;
+  const mal=b.resultado==='negado'||b.resultado==='rechazado';
+  return `<form class="panel seg" id="b-${k}" data-id="${e.id}" data-k="${k}" novalidate>
+  <div class="head"><h2>${BUROS[k].n}</h2>${tag(s)}</div><p>${h(s.q)}</p>${b.web||b.tel?`<p class="small">${b.web?`Por internet el ${fEs(b.web)}${b.webN?', confirmación '+h(b.webN):''}. `:''}${b.tel?`Por teléfono el ${fEs(b.tel)}${b.telN?', '+h(b.telN):''}.`:''}</p>`:''}
+  ${mal||s.k==='tarde'?`<div class="note warn stack"><h3>Qué puedes hacer</h3><ol class="steps">${b.resultado==='rechazado'?'<li>Lee la razón que te dieron. Puedes mandar más pruebas.</li>':''}<li>Escribe también a la empresa que reportó el dato.</li>${b.resultado?'<li>Pide que agreguen a tu archivo una nota con tu versión.</li>':'<li>Llama al buró y pregunta por tu disputa.</li>'}<li>Puedes poner una queja en la ${LINK('https://www.consumerfinance.gov/complaint/','oficina federal del consumidor (CFPB)')}.</li></ol></div>`:''}
+  <div class="row"><a class="btn${b.enviada?' sec':''}" href="#carta/${e.id}/${k}">Ver carta y cómo enviarla</a></div>
+  <div class="two">
+  <div class="field"><label for="${i('env')}">Día que la envié por correo</label><input type="date" id="${i('env')}" name="enviada" max="${hoy()}" value="${b.enviada}"></div>
+  <div class="field"><label for="${i('guia')}">Número de correo certificado</label><input id="${i('guia')}" name="guia" maxlength="60" autocomplete="off" value="${h(b.guia)}"></div>
+  <div class="field"><label for="${i('rec')}">Día que el buró la recibió</label><input type="date" id="${i('rec')}" name="recibida" max="${hoy()}" value="${b.recibida}"></div>
+  <div class="field"><label for="${i('pla')}">Plazo para investigar</label><select id="${i('pla')}" name="plazo"><option value="30">30 días (lo normal)</option><option value="45"${b.plazo===45?' selected':''}>45 días</option></select><span class="hint">45 si usaste tu informe anual gratis o mandaste más pruebas después.</span></div>
+  <div class="field"><label for="${i('res')}">Resultado</label><select id="${i('res')}" name="resultado"><option value="">Todavía no responden</option>${Object.entries(RES).map(([v,r])=>`<option value="${v}"${b.resultado===v?' selected':''}>${r[0]}</option>`).join('')}</select></div>
+  <div class="field"><label for="${i('resp')}">Día que respondieron</label><input type="date" id="${i('resp')}" name="respuesta" max="${hoy()}" value="${b.respuesta}"></div></div>
+  <div class="field"><label for="${i('not')}">Notas</label><textarea id="${i('not')}" name="notas" rows="2" maxlength="4000">${h(b.notas)}</textarea></div>
+  <div class="err msg" role="alert"></div>
+  <div class="row"><button class="btn" type="submit" aria-label="Guardar ${BUROS[k].n}">Guardar</button></div></form>`;
+}
+function pCarta(id,k){
+  const e=buscar(id);if(!e||!Object.hasOwn(BUROS,k||'')||!e.buros[k])return noHay();const b=e.buros[k];
+  if(!personaLista()&&!b.carta)return `<h1>Carta para ${BUROS[k].n}</h1><section class="panel"><p>Falta tu nombre o tu dirección. Van en la carta.</p><div class="row"><a class="btn" href="#datos">Escribir mis datos</a></div></section>`;
+  const cong=!!b.enviada;
+  return `<div class="head"><h1>Carta para ${BUROS[k].n}</h1><a class="btn sec" href="#caso/${e.id}">Volver al caso</a></div>
+  ${cong?`<p class="note ok">Enviada el ${fEs(b.enviada)}. Aquí queda el texto que mandaste.</p>`:''}
+  ${!cong&&b.carta&&e.mod>b.cartaMod?'<p class="note warn">Cambiaste el error después de editar esta carta. Usa "Volver a crear" para actualizarla.</p>':''}
+  <section class="panel"><div class="field"><label for="txt">Texto de la carta, en inglés${cong?'':' <span class="hint">Puedes cambiarlo. Se guarda solo.</span>'}</label><textarea id="txt" class="letter" lang="en" spellcheck="false" maxlength="20000" data-id="${e.id}" data-k="${k}"${cong?' readonly':''}>${h(textoDe(e,k))}</textarea></div>
+  <div id="msg" class="err" role="alert"></div>
+  <div class="row"><button class="btn" data-a="imprimir">Imprimir carta</button>${cong?'':`<button class="btn sec" data-a="enviada" data-id="${e.id}" data-k="${k}">Hoy la envié</button><button class="btn sec" id="rehacer" data-a="rehacer" data-id="${e.id}" data-k="${k}"${b.carta?'':' hidden'}>Volver a crear</button>`}</div>
+  ${b.carta?'':`<details id="enes"><summary>Leer en español qué dice</summary><div class="pre">${h(carta(e,k,'es'))}</div></details>`}</section>
+  ${pCanales(e,k)}
+  <section class="panel"><h2>Antes de cerrar el sobre</h2><ol class="steps"><li>Compara la dirección del buró con la de tu informe. Puede cambiar.</li><li>Firma la carta arriba de tu nombre.</li><li>Escribe a mano tu fecha de nacimiento y tu Seguro Social. El buró los usa para encontrarte. No los escribas en la app.</li><li>Incluye una copia de tu informe con el error marcado.</li><li>Incluye copias de tus pruebas. Guarda los originales.</li><li>Mira en el sitio del buró si pide su formulario o una identificación.</li><li>Envíala por correo certificado con acuse de recibo. El correo cobra por eso.</li></ol></section>`;
+}
+function pDatos(){
+  const p=db.persona;
+  return `<h1>Mis datos y copia</h1>
+  <form class="panel" id="f-datos" novalidate><h2>Para la carta</h2>
+  <div class="field"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" maxlength="120" autocomplete="name" value="${h(p.nombre)}"></div>
+  <div class="field"><label for="calle">Calle, número y apartamento</label><input id="calle" name="calle" maxlength="200" autocomplete="street-address" value="${h(p.calle)}"></div>
+  <div class="field"><label for="ciudad">Ciudad, estado y código postal</label><input id="ciudad" name="ciudad" maxlength="200" value="${h(p.ciudad)}"></div>
+  <p class="small muted">No escribas tu Seguro Social. La app no lo necesita.</p>
+  <div id="msg" class="err" role="alert"></div><div class="row"><button class="btn" type="submit">Guardar mis datos</button></div></form>
+  <section class="panel"><div class="head"><h2>Mi familia</h2><button class="btn sec" data-a="mas-p">Agregar a un familiar</button></div>
+  <p>Cada persona tiene sus propios errores y cartas. Cada adulto debe estar de acuerdo y firmar su propia carta.</p>
+  <ul class="list">${db.personas.map(x=>`<li><div class="grow"><h3>${h(nomP(x))}</h3><p class="small muted">${x.errores.length===1?'1 error anotado':x.errores.length+' errores anotados'}${x===db.yo?'. Es quien estás viendo':''}</p></div><div class="row">${x===db.yo?'':`<button class="btn sec" data-a="ver-p" data-id="${x.id}" aria-label="Ver a ${h(nomP(x))}">Ver</button>`}${db.personas.length>1?`<button class="btn del" data-a="menos-p" data-id="${x.id}" aria-label="Quitar a ${h(nomP(x))}">Quitar</button>`:''}</div></li>`).join('')}</ul></section>
+  <section class="panel"><h2>Copia de respaldo</h2>
+  <p>La copia guarda a toda la familia. Tus datos están solo en este navegador. Si borras el historial y los datos del navegador, se pierden. La copia los salva.</p>
+  <p class="muted">${db.copia?`Última copia: ${fEs(db.copia)}.`:'Todavía no has bajado una copia.'}</p>
+  <div class="row"><button class="btn" data-a="bajar">Bajar una copia</button><button class="btn sec" data-a="elegir">Abrir una copia</button><button class="btn sec" data-a="elegir-sumar">Sumar casos de un archivo</button><input type="file" id="sumar" accept=".json,application/json" hidden aria-label="Archivo de casos"><input type="file" id="archivo" accept=".json,application/json" hidden aria-label="Archivo de copia"></div>
+  <p class="small muted">"Abrir una copia" reemplaza todo. "Sumar casos" agrega lo nuevo y no borra nada.</p>
+  <div id="msg2" class="err" role="alert"></div>
+  <p class="small muted">La copia no tiene contraseña. Guárdala donde solo tú puedas abrirla.</p></section>`;
+}
+
+/* ---------- Navegación ---------- */
+function pintarQuien(){
+  $('#quien').hidden=db.personas.length<2;
+  $('#sel-p').innerHTML=db.personas.map(x=>`<option value="${x.id}"${x===db.yo?' selected':''}>${h(nomP(x))}</option>`).join('');
+}
+function cambiarP(id,ruta){
+  if(sucio&&!confirm('Hay cambios sin guardar. ¿Salir sin guardarlos?')){pintarQuien();return}
+  sucio=false;db.activa=id;guardar();ir(ruta||'#inicio');
+}
+function pintar(foco){
+  pintarQuien();
+  const r=location.hash.slice(1)||'inicio',[a,b,c,d]=r.split('/');
+  const P={inicio:pInicio,errores:pErrores,informe:pInforme,otros:pOtros,cuenta:()=>pCuenta(b),reparar:pReparar,reclamos:pReclamos,'nuevo-reclamo':()=>pFormR('',b,c,d),'editar-reclamo':()=>pFormR(b||'-'),reclamo:()=>pReclamo(b),'carta-reclamo':()=>pCartaS(b),nuevo:()=>pForm('',b,c,d),editar:()=>pForm(b||'-'),caso:()=>pCaso(b),carta:()=>pCarta(b,c),servicios:pServicios,'nuevo-servicio':()=>pFormS(),'editar-servicio':()=>pFormS(b||'-'),servicio:()=>pServicio(b),'carta-servicio':()=>pCartaS(b),datos:pDatos};
+  app.innerHTML=(fallo?`<p class="note bad" role="alert">${h(fallo)}</p>`:'')+(Object.hasOwn(P,a)?P[a]:pInicio)();
+  sucio=false;rutaAct=location.hash;
+  const sec=a==='datos'?'datos':a==='inicio'||!Object.hasOwn(P,a)?'inicio':a.includes('servicio')?'servicios':a.includes('reclamo')?'reclamos':a==='informe'||a==='cuenta'||a==='reparar'?'informe':'errores';
+  document.querySelectorAll('nav a').forEach(n=>n.getAttribute('href')==='#'+sec?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));
+  document.title=($('h1',app)?.textContent||'Inicio')+' | Mi Crédito en Orden';
+  if($('#f-error'))ajustarForm();
+  if($('#f-lista'))pintarBarra();
+  if(foco){app.focus({preventScroll:true});const x=a==='caso'&&c&&$('#b-'+CSS.escape(c));x?x.scrollIntoView():scrollTo(0,0)}
+}
+let volviendo=false;
+addEventListener('hashchange',()=>{
+  if(volviendo){volviendo=false;return}
+  if(sucio&&!confirm('Hay cambios sin guardar. ¿Salir sin guardarlos?')){volviendo=true;location.hash=rutaAct||'#inicio';return}
+  pintar(true);
+});
+addEventListener('beforeunload',ev=>{if(sucio)ev.preventDefault()});
+addEventListener('storage',ev=>{if(ev.key!==CLAVE)return;if(sucio){avisar('Cambiaste algo en otra ventana. Cierra una de las dos.');return}cargar();pintar()});
+let tt;function avisar(t){$('#toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',4000)}
+const listo=t=>{if(guardar())avisar(t)};
+const ir=x=>{sucio=false;location.hash===x?pintar(true):location.hash=x};
+
+function ajustarForm(){
+  const t=$('#tipo').value,T=TIPOS[t];
+  $('#c-ult4').hidden=!!T&&!T.cta;
+  $('#h-emp').textContent=t==='personal'?'Opcional':'Como sale en el informe';
+  $('#h-ing').textContent=t==='otro'?'Obligatorio aquí. Explica el error. Sale en la carta tal como lo escribas.':'Opcional. Sale en la carta tal como la escribas.';
+}
+function errorEn(f,el,t,caja){f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));caja.textContent=t;if(el){el.setAttribute('aria-invalid','true');el.focus()}}
+
+/* ---------- Acciones ---------- */
+document.addEventListener('input',ev=>{
+  const t=ev.target;
+  if(t.closest('#f-lista')){if(t.name==='m'){const M=marcadas();t.checked?M.add(t.value):M.delete(t.value);db.yo.marcas=[...M];if(!guardar())avisar(fallo);pintarBarra()}t.removeAttribute('aria-invalid');$('.barra .err').textContent='';return}
+  if(t.id==='ult4'||t.id==='rult4')t.value=t.value.replace(/\D/g,'').slice(0,4);
+  if(t.id==='txts'){
+    if(delicado(t.value)){$('#msg').textContent=AVISO_NUM+' Este cambio no se guardó.';sucio=true;return}
+    $('#msg').textContent='';sucio=false;const q=buscarC(t.dataset.id);if(!q)return;q.carta=t.value;$('#rehacer').hidden=false;$('#enes')?.remove();if(!guardar())$('#msg').textContent=fallo;return;
+  }
+  if(t.id==='txt'){
+    if(delicado(t.value)){$('#msg').textContent=AVISO_NUM+' Este cambio no se guardó.';sucio=true;return}
+    $('#msg').textContent='';sucio=false;const e=buscar(t.dataset.id);if(!e)return;const b=e.buros[t.dataset.k];b.carta=t.value;b.cartaMod=Date.now();$('#rehacer').hidden=false;$('#enes')?.remove();if(!guardar())$('#msg').textContent=fallo;return;
+  }
+  const fo=t.closest('form');if(fo){sucio=true;t.removeAttribute('aria-invalid');const m=$('[role=alert]',fo);if(m)m.textContent=''}
+});
+document.addEventListener('change',ev=>{
+  if(ev.target.id==='tipo'){$('#extra').innerHTML=campoExtra(ev.target.value,[]);ajustarForm()}
+  if(ev.target.id==='rtipo')$('#rcampos').innerHTML=camposR({tipo:ev.target.value,mes:'',monto:'',fecha:'',fecha2:'',motivo:''});
+  if(ev.target.id==='sumar')abrirCopia(ev.target,true);
+  if(ev.target.id==='sel-p')cambiarP(ev.target.value);
+  if(ev.target.id==='archivo')abrirCopia(ev.target);
+});
+document.addEventListener('submit',ev=>{
+  ev.preventDefault();const f=ev.target,v=n=>(f.elements[n]?.value||'').trim();
+  if(f.id==='f-lista')return crearCartas(f);
+  if(f.id==='f-canal'){
+    const b=buscar(f.dataset.id)?.buros[f.dataset.k],m=$('.err',f),z={};if(!b)return;
+    for(const n of['web','tel']){const x=f.elements[n];if(x.validity.badInput)return errorEn(f,x,'Completa la fecha.',m);if(x.value&&(!esFecha(x.value)||x.value>hoy()))return errorEn(f,x,'La fecha no puede ser del futuro.',m);z[n]=x.value}
+    for(const n of['webN','telN'])z[n]=f.elements[n].value.trim();
+    if(z.webN&&!z.web)return errorEn(f,f.elements.web,'Falta el día que la mandaste por internet.',m);
+    if(z.telN&&!z.tel)return errorEn(f,f.elements.tel,'Falta el día que llamaste.',m);
+    Object.assign(b,z);quedarse('Envío anotado');return;
+  }
+  if(f.id==='f-datos'){
+    const m=$('#msg');
+    for(const[n,t]of[['nombre','Escribe tu nombre.'],['calle','Escribe tu calle y número.'],['ciudad','Escribe tu ciudad, estado y código postal.']]){
+      if(!v(n))return errorEn(f,f.elements[n],t,m);
+      if(delicado(v(n)))return errorEn(f,f.elements[n],AVISO_NUM,m);
+    }
+    db.persona={nombre:v('nombre'),calle:v('calle'),ciudad:v('ciudad')};sucio=false;listo('Datos guardados');pintar();return;
+  }
+  if(f.id==='f-error')return guardarError(f,v);
+  if(f.classList.contains('seg'))return guardarSeg(f,v);
+  if(f.id==='f-rec')return guardarRec(f,v);
+  if(f.id==='f-seg')return guardarSegR(f,v);
+  if(f.id==='f-serv')return guardarServ(f,v);
+  if(f.id==='f-cont')return guardarCont(f,v);
+  if(f.id==='f-fin')return guardarFin(f,v);
+});
+function guardarError(f,v){
+  const m=$('#msg'),t=v('tipo'),T=TIPOS[t],E=(n,x)=>errorEn(f,n&&(f.elements[n]?.focus?f.elements[n]:$('#'+n)),x,m);
+  if(!T)return E('tipo','Elige qué está mal.');
+  let extra=[];
+  if(T.x){
+    const a=v('x0'),b=v('x1');
+    if(T.x==='dinero'&&(a===''||!(+a>=0)||+a>1e9))return E('x0','Escribe el saldo correcto. Puede ser 0.');
+    if(T.x==='fecha'&&(!esFecha(a)||a>hoy()))return E('x0','Pon una fecha que ya pasó.');
+    if(T.x==='mes'){if(!a)return E('x0','Elige el mes.');if(!/^\d{4}$/.test(b)||+b<1980||`${b}-${p2(a)}`>hoy().slice(0,7))return E('x1','Revisa el mes y el año. No pueden ser del futuro.')}
+    if(T.x==='par'){if(!a)return E('x0','Escribe lo que dice el informe.');if(!b)return E('x1','Escribe lo que debe decir.')}
+      if(t==='vieja'&&sumar(a,2738)>hoy())return E('x0','Todavía no pasaron 7 años y medio. No se puede pedir por esta razón.');
+    extra=T.x==='mes'||T.x==='par'?[a,b]:[a];
+  }
+  if(!v('empresa')&&t!=='personal')return E('empresa','Escribe el nombre de la empresa.');
+  if(T.cta&&v('ult4')&&v('ult4').length!==4)return E('ult4','Escribe los 4 números, o deja el espacio vacío.');
+  const ks=[...f.querySelectorAll('[name=buro]:checked')].map(x=>x.value);
+  if(!ks.length)return errorEn(f,f.querySelector('[name=buro]'),'Marca al menos un informe.',m);
+  if(t==='otro'&&!v('ingles'))return E('ingles','Explica el error en inglés.');
+  for(const n of['x0','x1','empresa','ingles','pruebas'])if(delicado(v(n)))return E(n,AVISO_NUM);
+  if(!f.elements.cierto.checked)return E('cierto','Confirma que es un error de verdad.');
+  const viejo=buscar(f.dataset.id);
+  if(viejo){const q=Object.keys(viejo.buros).filter(k=>!ks.includes(k)&&(viejo.buros[k].carta||viejo.buros[k].notas));if(q.length&&!confirm(`Vas a quitar ${q.map(k=>BUROS[k].n).join(' y ')}. Se borran su carta y sus notas. ¿Seguir?`))return}
+  const buros={};for(const k in BUROS)if(ks.includes(k))buros[k]=viejo?.buros[k]||limpiarBuro();
+  const e={id:viejo?.id||nuevoId(),empresa:v('empresa'),ult4:T.cta?v('ult4'):'',tipo:t,extra,ingles:v('ingles'),pruebas:v('pruebas'),mod:Date.now(),buros};
+  if(viejo)db.errores[db.errores.indexOf(viejo)]=e;else db.errores.push(e);
+  f.dataset.id=e.id;listo('Error guardado');ir('#caso/'+e.id);
+}
+const otroForm=f=>[...document.querySelectorAll('form')].some(o=>o!==f&&o.dataset.cambio)&&!confirm('Cambiaste otra parte de esta pantalla y no la guardaste. ¿Seguir y perder ese cambio?');
+const quedarse=t=>{listo(t);const y=scrollY;pintar();scrollTo(0,y)};
+function guardarRec(f,v){
+  const t=v('tipo'),T=Object.hasOwn(REC,t)&&REC[t],i=f.elements,E=(n,x)=>errorEn(f,i[n],x,$('#msg'));
+  if(!T)return E('tipo','Elige qué pasó.');
+  if(!v('empresa'))return E('empresa','Escribe el nombre de la empresa.');
+  if(v('ult4')&&v('ult4').length!==4)return E('ult4','Escribe los 4 números, o deja el espacio vacío.');
+  if(T.mot&&!v('motivo'))return E('motivo','Elige una opción.');
+  if(T.x){if(!v('mes'))return E('mes','Elige el mes.');if(!/^\d{4}$/.test(v('anio'))||+v('anio')<1980||`${v('anio')}-${v('mes')}`>hoy().slice(0,7))return E('anio','Revisa el mes y el año. No pueden ser del futuro.')}
+  if(T.m&&(i.monto.validity.badInput||(v('monto')!==''&&monto(v('monto'))==='')||(T.mr&&!(+v('monto')>0))))return E('monto','Revisa la cantidad.');
+  for(const n of['fecha2','fecha'])if(T[n==='fecha'?'f':'f2']&&(!esFecha(v(n))||v(n)>hoy()))return E(n,'Pon una fecha que ya pasó.');
+  if(T.f2&&v('fecha')<v('fecha2'))return E('fecha','El estado de cuenta no puede ser antes del cobro.');
+  if(v('motivo')==='motro'&&!v('ingles'))return E('ingles','Explica el error en inglés.');
+  for(const n of['empresa','dir','ingles','pruebas'])if(delicado(v(n)))return E(n,AVISO_NUM);
+  if(!i.cierto.checked)return E('cierto','Confirma que es verdad.');
+  const viejo=buscarR(f.dataset.id);
+  if(viejo?.carta&&!confirm('La carta que editaste se va a crear de nuevo con estos datos. ¿Seguir?'))return;
+  const q=limpiarRec({...viejo,tipo:t,empresa:v('empresa'),ult4:v('ult4'),motivo:v('motivo'),mes:T.x?v('anio')+'-'+v('mes'):'',monto:v('monto'),fecha:v('fecha'),fecha2:v('fecha2'),dir:v('dir'),ingles:v('ingles'),pruebas:v('pruebas'),carta:''},viejo?.id||nuevoId());
+  if(viejo)db.reclamos[db.reclamos.indexOf(viejo)]=q;else db.reclamos.push(q);
+  f.dataset.id=q.id;listo('Reclamo guardado');ir('#reclamo/'+q.id);
+}
+function guardarSegR(f,v){
+  const q=buscarR(f.dataset.id),E=(n,t)=>errorEn(f,f.elements[n],t,$('.err',f)),env=v('enviada'),rec=v('recibida'),resp=v('respuesta'),res=v('resultado');
+  for(const n of['enviada','recibida','respuesta']){if(f.elements[n].validity.badInput)return E(n,'Completa la fecha.');if(v(n)&&(!esFecha(v(n))||v(n)>hoy()))return E(n,'La fecha no puede ser del futuro.')}
+  if(env&&!q.carta&&!personaLista())return E('enviada','Primero escribe tu nombre y dirección en "Mis datos y copia".');
+  if((rec||res)&&!env)return E('enviada','Falta el día que la enviaste.');
+  if(rec&&rec<env)return E('recibida','No la pudieron recibir antes de enviarla.');
+  if(res&&!resp)return E('respuesta','Falta el día que respondieron.');
+  if(resp&&!res)return E('resultado','Elige el resultado.');
+  if(resp&&resp<(rec||env))return E('respuesta','La respuesta no puede ser antes de la carta.');
+  if(delicado(v('notas')))return E('notas',AVISO_NUM);
+  if(env&&!q.carta)q.carta=cartaR(q,'en');
+  Object.assign(q,{enviada:env,guia:v('guia'),recibida:rec,respuesta:resp,resultado:res,notas:v('notas')});quedarse('Seguimiento guardado');
+}
+function guardarServ(f,v){
+  const E=(n,t)=>errorEn(f,f.elements[n],t,$('#msg')),i=f.elements;
+  if(!v('nombre'))return E('nombre','Escribe el nombre de la empresa.');
+  if(i.precio.validity.badInput||(v('precio')!==''&&monto(v('precio'))===''))return E('precio','Revisa el precio.');
+  if(i.cobro.validity.badInput)return E('cobro','Completa la fecha.');
+  if(v('correo')&&!/^\S+@\S+\.\S+$/.test(v('correo')))return E('correo','Revisa el correo.');
+  for(const n of['nombre','correo','dir'])if(delicado(v(n)))return E(n,AVISO_NUM);
+  const d={nombre:v('nombre'),precio:monto(v('precio')),cobro:fec(v('cobro')),correo:v('correo'),dir:v('dir')};
+  let q=buscarS(f.dataset.id);if(q)Object.assign(q,d);else{q=limpiarServ(d,nuevoId());db.servicios.push(q)}
+  f.dataset.id=q.id;listo('Servicio guardado');ir('#servicio/'+q.id);
+}
+function guardarCont(f,v){
+  const q=buscarS(f.dataset.id),E=(n,t)=>errorEn(f,f.elements[n],t,$('.err',f));
+  if(!esFecha(v('fecha'))||v('fecha')>hoy())return E('fecha','Pon el día. No puede ser del futuro.');
+  for(const n of['quien','nota'])if(delicado(v(n)))return E(n,AVISO_NUM);
+  if(otroForm(f))return;
+  q.contactos.push({id:nuevoId(),fecha:v('fecha'),medio:v('medio'),quien:v('quien'),numero:v('numero'),nota:v('nota'),envio:false});quedarse('Anotado');
+}
+function guardarFin(f,v){
+  const q=buscarS(f.dataset.id),E=(n,t)=>errorEn(f,f.elements[n],t,$('.err',f)),c=v('confirmada'),d=v('despues'),m=v('despuesMonto'),pd=pedida(q);
+  for(const n of['confirmada','despues']){if(f.elements[n].validity.badInput)return E(n,'Completa la fecha.');if(v(n)&&(!esFecha(v(n))||v(n)>hoy()))return E(n,'La fecha no puede ser del futuro.')}
+  if((c||d)&&!pd)return E(c?'confirmada':'despues','Primero anota arriba el día que pediste cancelar.');
+  if(c&&c<pd)return E('confirmada','No la pudieron confirmar antes de que la pidieras.');
+  if(d&&d<pd)return E('despues','Ese cobro fue antes de pedir la cancelación.');
+  if(f.elements.despuesMonto.validity.badInput||(m!==''&&monto(m)===''))return E('despuesMonto','Revisa la cantidad.');
+  if(m!==''&&!d)return E('despues','Falta el día del cobro.');
+  if(otroForm(f))return;
+  Object.assign(q,{confirmada:c,despues:d,despuesMonto:monto(m)});quedarse('Resultado guardado');
+}
+function guardarSeg(f,v){
+  const e=buscar(f.dataset.id),k=f.dataset.k,b=e.buros[k],m=$('.msg',f),E=(n,t)=>errorEn(f,f.elements[n],t,m),H=hoy();
+  const env=v('enviada'),rec=v('recibida'),resp=v('respuesta'),res=v('resultado');
+  for(const n of['enviada','recibida','respuesta']){if(f.elements[n].validity.badInput)return E(n,'Completa la fecha.');if(v(n)&&(!esFecha(v(n))||v(n)>H))return E(n,'La fecha no puede ser del futuro.')}
+  if(env&&!b.enviada&&!personaLista()&&!b.carta)return E('enviada','Primero escribe tu nombre y dirección en "Mis datos y copia".');
+  if(rec&&!env)return E('enviada','Falta el día que la enviaste.');
+  if(rec&&rec<env)return E('recibida','No la pudieron recibir antes de enviarla.');
+  if(res&&!env)return E('enviada','Falta el día que la enviaste.');
+  if(res&&!resp)return E('respuesta','Falta el día que respondieron.');
+  if(resp&&!res)return E('resultado','Elige el resultado.');
+  if(resp&&resp<(rec||env))return E('respuesta','La respuesta no puede ser antes de la carta.');
+  if(delicado(v('notas')))return E('notas',AVISO_NUM);
+  if(otroForm(f))return;
+  if(env&&!b.enviada&&!b.carta){b.carta=carta(e,k,'en');b.cartaMod=Date.now()}
+  Object.assign(b,{enviada:env,guia:v('guia'),recibida:rec,plazo:+v('plazo'),respuesta:resp,resultado:res,notas:v('notas')});
+  listo(BUROS[k].n+' guardado');const y=scrollY;pintar();scrollTo(0,y);
+}
+document.addEventListener('input',ev=>{const f=ev.target.closest('form');if(f)f.dataset.cambio='1'});
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('[data-a]');if(!t)return;const e=buscar(t.dataset.id),k=t.dataset.k;
+  switch(t.dataset.a){
+    case'ver-p':cambiarP(t.dataset.id);break;
+    case'mas-p':{if(sucio&&!confirm('Hay cambios sin guardar. ¿Salir sin guardarlos?'))break;sucio=false;let n=db.personas.find(x=>!x.nombre&&!x.errores.length&&!x.servicios.length&&!x.reclamos.length);if(!n){n=nuevaP();db.personas.push(n)}cambiarP(n.id,'#datos');$('#nombre')?.focus();break}
+    case'menos-p':{const x=db.personas.find(q=>q.id===t.dataset.id);if(!x||db.personas.length<2)break;if(confirm(`¿Quitar a ${nomP(x)}? Se borran sus datos y ${x.errores.length===1?'su error anotado':'sus '+x.errores.length+' errores'}, con las cartas, reclamos y servicios que anotó. No se puede deshacer.`)){db.personas=db.personas.filter(q=>q!==x);if(db.activa===x.id)db.activa=db.personas[0].id;listo('Persona quitada');pintar()}break}
+    case'borrar':if(e&&confirm(`¿Borrar "${nombreDe(e)}" con sus cartas y fechas? No se puede deshacer.`)){db.errores=db.errores.filter(x=>x!==e);listo('Borrado');ir('#errores')}break;
+    case'borrar-s':{const q=buscarS(t.dataset.id);if(q&&confirm(`¿Borrar "${q.nombre}" con su carta y todo lo anotado? No se puede deshacer.`)){db.servicios=db.servicios.filter(x=>x!==q);listo('Borrado');ir('#servicios')}break}
+    case'borrar-c':{const q=buscarS(t.dataset.id),c=q?.contactos.find(x=>x.id===t.dataset.c);if(!c)break;if((q.confirmada||q.despues)&&q.contactos.length===1){avisar('Primero borra las fechas de "Cómo terminó".');break}if(confirm('¿Borrar esta anotación?')&&!otroForm(null)){q.contactos=q.contactos.filter(x=>x!==c);quedarse('Borrado')}break}
+    case'rehacer-s':if(confirm('Se borran tus cambios en esta carta y se crea de nuevo. ¿Seguir?')){buscarC(t.dataset.id).carta='';listo('Carta creada de nuevo');pintar()}break;
+    case'borrar-r':{const q=buscarR(t.dataset.id);if(q&&confirm(`¿Borrar el reclamo a "${q.empresa}" con su carta y fechas? No se puede deshacer.`)){db.reclamos=db.reclamos.filter(x=>x!==q);listo('Borrado');ir('#reclamos')}break}
+    case'enviada-s':{const q=buscarC(t.dataset.id),x=$('#txts').value;if(delicado(x)){$('#msg').textContent=AVISO_NUM;break}if(!x.trim()){$('#msg').textContent='La carta está vacía.';break}
+      if(!confirm('¿Ya la enviaste hoy? El texto queda guardado y no se podrá cambiar.'))break;
+      q.carta=x;if(q.tipo){q.enviada=hoy();listo('Envío anotado');ir('#reclamo/'+q.id);break}
+      q.contactos.push({id:nuevoId(),fecha:hoy(),medio:'carta',quien:'',numero:'',nota:'',envio:true});listo('Envío anotado');ir('#servicio/'+q.id);break}
+    case'copiar-p':(async()=>{let ok=false;try{await navigator.clipboard.writeText(t.dataset.t);ok=true}catch{const a=document.createElement('textarea');a.value=t.dataset.t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove();t.focus()}avisar(ok?'Copiado':'No se pudo copiar. Cópialo de la carta.')})();break;
+    case'imp-lista':print();break;
+    case'quitar-i':{if(!e||e.items.length<2||Object.values(e.buros).some(b=>b.enviada||b.carta))break;e.items=e.items.filter(x=>x.h!==t.dataset.h);e.mod=Date.now();quedarse('Quitado de la carta');break}
+    case'imprimir':if(delicado($('.letter').value)){$('#msg').textContent=AVISO_NUM;break}print();break;
+    case'rehacer':if(confirm('Se borran tus cambios en esta carta y se crea de nuevo. ¿Seguir?')){e.buros[k].carta='';e.buros[k].cartaMod=0;listo('Carta creada de nuevo');pintar()}break;
+    case'enviada':{const x=$('#txt').value;if(delicado(x)){$('#msg').textContent=AVISO_NUM;break}if(!x.trim()){$('#msg').textContent='La carta está vacía.';break}
+      if(!confirm('¿Ya la enviaste hoy? El texto queda guardado y no se podrá cambiar.'))break;
+      Object.assign(e.buros[k],{carta:x,cartaMod:Date.now(),enviada:hoy()});listo('Envío anotado');ir(`#caso/${e.id}/${k}`);break}
+    case'elegir-sumar':$('#sumar').click();break;
+    case'elegir':$('#archivo').click();break;
+    case'bajar':{const antes=db.copia;db.copia=hoy();const u=URL.createObjectURL(new Blob([JSON.stringify(db,null,1)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`mi-credito-copia-${hoy()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);if(!guardar())db.copia=antes;const s=sucio;avisar('Copia bajada. Búscala en Descargas.');if(!s)pintar();}
+  }
+});
+function sumarCasos(n){
+  const N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim(),ids=new Set(db.personas.flatMap(x=>[x.id,...x.errores,...x.servicios,...x.reclamos].map(z=>z.id||z)));let c=0;
+  for(const x of n.personas){
+    let y=db.personas.find(z=>z.nombre&&N(z.nombre)===N(x.nombre))||db.personas.find(z=>!z.nombre&&!z.errores.length&&!z.servicios.length&&!z.reclamos.length);
+    if(!y){y=nuevaP();db.personas.push(y)}
+    for(const k of['nombre','calle','ciudad','informe'])if(!y[k])y[k]=x[k];
+    for(const k of['errores','reclamos','servicios'])for(const z of x[k])if(!ids.has(z.id)){ids.add(z.id);y[k].push(z);c++}
+    db.activa=y.id;
+  }
+  return c;
+}
+/* Informe que viene dentro de este archivo. Se agrega una vez y no borra nada. */
+function sembrar(){
+  const t=$('#semilla')?.textContent.trim();if(!t||fallo)return;
+  let q;try{q=limpiar(JSON.parse(t)).personas[0]}catch{return}
+  if(!q.informe)return;
+  const N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/\s+/).filter(Boolean),w=N(q.nombre);
+  let y=db.personas.find(x=>w.every(z=>N(x.nombre).includes(z)))||db.personas.find(x=>!x.nombre&&!x.errores.length&&!x.servicios.length&&!x.reclamos.length);
+  if(y?.informe&&(y.informe.fecha>q.informe.fecha||(y.informe.fecha===q.informe.fecha&&y.informe.ver>=q.informe.ver)))return;
+  if(!y){y=nuevaP();db.personas.push(y)}
+  for(const k of['nombre','calle','ciudad'])if(!y[k])y[k]=q[k];
+  y.informe=q.informe;db.activa=y.id;guardar();
+}
+async function abrirCopia(inp,sumando){
+  const a=inp.files[0],m=$('#msg2');if(!a)return;
+  try{
+    if(a.size>2e7)throw 0;const n=limpiar(JSON.parse(await a.text()));
+    if(sumando){if(sucio&&!confirm('Hay cambios sin guardar. ¿Seguir sin guardarlos?')){inp.value='';return}const c=sumarCasos(n);sucio=false;listo(c?(c===1?'Agregué 1 caso':`Agregué ${c} casos`):'Ya tenías todos esos casos');ir('#inicio');return}
+    if((totalErr(db)||totalServ(db)||totalRec(db)||db.personas.some(x=>x.nombre))&&!confirm(`La copia tiene ${n.personas.length} ${n.personas.length===1?'persona':'personas'}, ${totalErr(n)} ${totalErr(n)===1?'error':'errores'}, ${totalServ(n)} ${totalServ(n)===1?'servicio':'servicios'} y ${totalRec(n)} ${totalRec(n)===1?'reclamo':'reclamos'}. Va a reemplazar todo lo que tienes ahora (${db.personas.length}, ${totalErr(db)}, ${totalServ(db)} y ${totalRec(db)}). ¿Seguir?`)){inp.value='';return}
+    db=n;fallo='';listo('Copia abierta');sucio=false;pintar();
+  }catch{inp.value='';m.textContent='Ese archivo no es una copia de esta app. No cambié nada.'}
+}
+addEventListener('beforeprint',()=>{$('#print').textContent=$('.letter')?.value||($('#f-lista')?textoLista():app.innerText)});
+db=vacio();cargar();sembrar();pintar();
+</script>
+</body>
+</html>

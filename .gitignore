@@ -1,0 +1,7 @@
+# Datos personales: nunca subir (este repositorio es público)
+mis-casos/
+e2e/lista.cjs
+*.pdf
+*copia*.json
+.env*
+node_modules/
